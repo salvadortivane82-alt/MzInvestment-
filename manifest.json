@@ -1,0 +1,16 @@
+{
+  "name": "MZInvestment",
+  "short_name": "MZInvest",
+  "description": "Plataforma de Investimento Moçambique",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030B1A",
+  "theme_color": "#030B1A",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["finance", "business"],
+  "lang": "pt"
+}
