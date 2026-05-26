@@ -1,921 +1,760 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#030B1A" />
-  <meta name="description" content="MZInvestment - Plataforma de Investimento Moçambique" />
-  <title>MZInvestment</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MZInvestment" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { background: #030B1A; font-family: Calibri, 'Gill Sans', sans-serif; overflow-x: hidden; }
-    #root { min-height: 100vh; }
-    input, button { font-family: inherit; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#030B1A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="MZInvestment"/>
+<title>MZInvestment</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:Calibri,sans-serif;font-weight:700}
+body{background:#030B1A;color:#E8F4FF;font-size:16px}
+.page{display:none;min-height:100vh;flex-direction:column}
+.page.on{display:flex}
+button,input{font-family:inherit;font-weight:700}
+button{cursor:pointer}input{outline:none;box-sizing:border-box}
+#pg-splash{align-items:center;justify-content:center;text-align:center;background:#030B1A}
+.sp-name{font-size:34px;font-weight:900;letter-spacing:4px;margin:12px 0 4px}
+.sp-name span{color:#00D4FF}
+.sp-sub{font-size:11px;color:#3A6090;letter-spacing:8px;margin-bottom:32px}
+.sp-track{width:200px;height:4px;background:#0D2040;border-radius:10px;overflow:hidden;margin:0 auto 8px}
+.sp-bar{height:100%;background:linear-gradient(90deg,#004080,#00D4FF);border-radius:10px;width:0%}
+.sp-pct{color:#3A6090;font-size:13px}
+#pg-login,#pg-register{align-items:center;justify-content:center;padding:16px;background:#030B1A}
+.acard{background:#071828;border:1px solid #0D2A4A;border-radius:24px;padding:24px;width:100%;max-width:400px}
+.abrand{font-size:22px;font-weight:900;text-align:center;margin-bottom:4px}
+.abrand span{color:#00D4FF}
+.atag{color:#3A6090;font-size:12px;text-align:center;margin-bottom:20px}
+.fld{margin-bottom:14px}
+.fld label{color:#5070A0;font-size:13px;display:block;margin-bottom:5px}
+.fld input{width:100%;background:#0D2040;border:1px solid #1A3A60;border-radius:12px;padding:11px 13px;color:#C8D8F0;font-size:15px}
+.ph-row{display:flex;gap:8px}
+.ph-flag{background:#0D2040;border:1px solid #1A3A60;border-radius:12px;padding:11px 10px;color:#C8D8F0;font-size:13px;white-space:nowrap}
+.btn-p{width:100%;padding:13px;background:linear-gradient(135deg,#0050B0,#00D4FF);border:none;border-radius:14px;color:#fff;font-size:16px;font-weight:900;margin-top:8px}
+.btn-p:disabled{opacity:0.6}
+.alink{text-align:center;margin-top:12px;font-size:14px;color:#5070A0}
+.alink span{color:#00D4FF;cursor:pointer}
+.err{background:#2d0a0a;border:1px solid #E74C3C;border-radius:10px;padding:10px;color:#FF6B6B;font-size:13px;margin-bottom:8px;display:none}
+#pg-main{background:#030B1A;padding-bottom:70px}
+.hdr{background:linear-gradient(135deg,#071828,#0D2040);padding:16px;border-bottom:1px solid #0D2A4A}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.greeting{font-size:17px;font-weight:900}
+.btn-out{background:transparent;border:1px solid #1E3060;border-radius:8px;color:#5070A0;font-size:11px;padding:4px 10px}
+.bal-card{background:#0D2040;border-radius:14px;padding:14px;text-align:center}
+.bal-lbl{color:#7090C0;font-size:12px;margin-bottom:4px}
+.bal-num{font-size:26px;font-weight:900}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#040E1C;border-top:1px solid #0D2A4A;display:flex;padding:8px 0 10px;z-index:100}
+.ni{flex:1;text-align:center;cursor:pointer;color:#3A5070}
+.ni.on{color:#00D4FF}
+.ni-ic{font-size:22px}
+.ni-lb{font-size:9px;margin-top:2px;text-transform:uppercase}
+.ni-dot{width:4px;height:4px;background:#00D4FF;border-radius:50%;margin:2px auto 0;display:none}
+.ni.on .ni-dot{display:block}
+.tab{display:none;padding:16px}
+.tab.on{display:block}
+.card{background:#071828;border:1px solid #0D2A4A;border-radius:14px;padding:14px;margin-bottom:12px}
+.ctit{color:#00D4FF;font-size:15px;font-weight:900;margin-bottom:10px}
+.irow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #0D2040;font-size:15px}
+.irow:last-child{border-bottom:none}
+.ilbl{color:#7090C0}
+.ival{font-weight:900}
+.alert{background:#0D1A30;border:1px solid #1A3A6A;border-radius:12px;padding:14px;color:#7090C0;font-size:14px;margin-bottom:16px}
+.alert span{color:#00D4FF;cursor:pointer}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vcard{border-radius:12px;overflow:hidden;cursor:pointer;position:relative;background:#071828;border:1px solid #1E3060}
+.vcard.done{opacity:0.5;cursor:default;border-color:#2ECC7144}
+.vcard img{width:100%;height:110px;object-fit:cover;display:block}
+.vbadge{position:absolute;top:8px;left:8px;background:#00D4FF;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:900;color:#001030}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vplay-btn{background:rgba(0,0,0,0.65);border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;padding-left:3px}
+.vdone{position:absolute;top:8px;right:8px;background:#2ECC71;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.vinfo{padding:8px 10px}
+.vtit{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C8D8F0}
+.vart{font-size:11px;color:#5070A0;margin-top:2px}
+.vrwd{font-size:13px;font-weight:900;margin-top:3px}
+.vip-card{background:#071828;border:2px solid #1E3060;border-radius:16px;padding:16px;margin-bottom:14px}
+.vip-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.vip-tag{border-radius:8px;padding:4px 12px;font-size:13px;font-weight:900;color:#000}
+.vip-nm{font-weight:900}
+.btn-vip{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:900;margin-top:12px;color:#000;cursor:pointer}
+.wd-amts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.wda{background:#0D2040;border:1px solid #1E3060;border-radius:10px;padding:13px 8px;text-align:center;font-size:15px;font-weight:900;cursor:pointer;color:#E8F4FF}
+.wda.sel{background:#00D4FF;border-color:#00D4FF;color:#001030}
+.btn-wd{width:100%;padding:15px;background:linear-gradient(135deg,#0095B0,#00D4FF);border:none;border-radius:30px;color:#fff;font-size:17px;font-weight:900;margin-bottom:14px}
+.wd-banner{border:1px solid;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;font-weight:900}
+.wd-open{border-color:#2ECC71;color:#2ECC71}
+.wd-closed{border-color:#E74C3C;color:#FF6B6B}
+.fcard{background:#071828;border:1px solid #0D2A4A;border-radius:16px;padding:16px;margin-bottom:14px}
+.fhd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.frate{margin-left:auto;color:#00D4FF;font-size:22px;font-weight:900}
+.ptrack{background:#0D2040;border-radius:10px;height:6px;overflow:hidden;margin-bottom:6px}
+.pfill{height:100%;background:linear-gradient(90deg,#004080,#00D4FF);border-radius:10px}
+.subtabs{display:flex;border-bottom:1px solid #0D2A4A;margin-bottom:16px}
+.stab{flex:1;text-align:center;padding:10px 0;font-size:14px;font-weight:700;cursor:pointer;color:#5070A0;border-bottom:2px solid transparent}
+.stab.on{color:#00D4FF;border-color:#00D4FF}
+#player{display:none;position:fixed;inset:0;background:#030B1A;z-index:500;flex-direction:column}
+#player.on{display:flex}
+.pl-hdr{padding:14px 16px;background:#071828;display:flex;align-items:center;gap:12px;border-bottom:1px solid #0D2A4A}
+.pl-back{background:transparent;border:none;color:#00D4FF;font-size:26px;font-weight:900;line-height:1}
+.pl-title{font-size:16px;font-weight:900;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-done-badge{background:#2ECC71;border-radius:20px;padding:4px 12px;color:#fff;font-size:13px;display:none}
+#player iframe{width:100%;aspect-ratio:16/9;border:none;background:#000;flex-shrink:0}
+.pl-body{padding:16px;overflow-y:auto;flex:1}
+.cd-card{background:#0D2040;border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.cd-num{font-size:58px;font-weight:900;font-family:monospace;line-height:1}
+.done-card{background:linear-gradient(135deg,#0D3020,#1A5030);border:2px solid #2ECC71;border-radius:16px;padding:20px;margin-bottom:14px;text-align:center;display:none}
+.btn-back{width:100%;padding:14px;background:#0D2040;border:1px solid #1E3060;border-radius:14px;color:#7090C0;font-size:16px;margin-top:4px;cursor:pointer}
+#pg-admin{background:#030B1A;padding-bottom:20px}
+.adm-hdr{background:linear-gradient(135deg,#1a0533,#2d0a5e);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.adm-tabs{display:flex;overflow-x:auto;gap:6px;padding:12px 16px;border-bottom:1px solid #0D2A4A}
+.atab{background:#071828;border:1px solid #1E3060;border-radius:20px;color:#5070A0;font-size:12px;font-weight:700;padding:6px 12px;white-space:nowrap;cursor:pointer}
+.atab.on{background:#2d0a5e;border-color:#9B59B6;color:#C8A0FF}
+.adm-body{padding:16px}
+.pcard{border:1px solid;border-radius:14px;padding:14px;margin-bottom:12px}
+.pcard.pending{border-color:#FFD70044}
+.pcard.approved{border-color:#2ECC7144}
+.pcard.rejected{border-color:#E74C3C44}
+.btn-app{background:#1A6B3A;border:1px solid #2ECC71;border-radius:8px;color:#2ECC71;font-size:12px;padding:6px 10px}
+.btn-rej{background:#2d0a0a;border:1px solid #E74C3C;border-radius:8px;color:#E74C3C;font-size:12px;padding:6px 10px}
+.btn-app-f{flex:1;padding:10px;background:linear-gradient(135deg,#1A6B3A,#2ECC71);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:900}
+.btn-rej-f{flex:1;padding:10px;background:linear-gradient(135deg,#7d0000,#E74C3C);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:900}
+.ucard{background:#071828;border:1px solid #0D2A4A;border-radius:14px;padding:14px;margin-bottom:12px}
+.tx-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #0D2040}
+#confirm{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:8000;display:none;align-items:center;justify-content:center;padding:24px}
+#confirm.on{display:flex}
+.ccard{background:#071828;border:1px solid #1E3060;border-radius:20px;padding:24px;width:100%;max-width:320px;text-align:center}
+.cmsg{color:#E8F4FF;font-size:15px;font-weight:700;margin-bottom:18px;line-height:1.6;white-space:pre-line}
+.cbtns{display:flex;gap:10px}
+.cbno{flex:1;padding:12px;background:#0D2040;border:1px solid #1E3060;border-radius:12px;color:#7090C0;font-size:14px;font-weight:700}
+.cbyes{flex:1;padding:12px;background:linear-gradient(135deg,#0050B0,#00D4FF);border:none;border-radius:12px;color:#fff;font-size:14px;font-weight:900}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:30px;color:#fff;font-size:14px;font-weight:900;z-index:9999;white-space:nowrap;display:none}
+#toast.s{background:#1A6B3A}
+#toast.e{background:#C0392B}
+.strow{display:flex;gap:8px;margin-bottom:16px}
+.stcard{flex:1;background:#071828;border:1px solid #0D2A4A;border-radius:12px;padding:10px 8px;text-align:center}
+.stv{color:#00D4FF;font-size:14px;font-weight:900}
+.stl{color:#5070A0;font-size:10px;margin-top:3px;line-height:1.3}
+.hmenu{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.hmitem{text-align:center;cursor:pointer}
+.hmicon{width:52px;height:52px;background:#0D2040;border:1px solid #1E3060;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 6px}
+.hmlbl{color:#7090C0;font-size:12px;line-height:1.3;font-weight:900}
+.dep-num-box{background:#0D2040;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px}
+.dep-num{color:#E8F4FF;font-size:22px;font-weight:900;letter-spacing:3px;font-family:monospace}
+.btn-wa{display:block;text-align:center;text-decoration:none;padding:14px;background:linear-gradient(135deg,#128C7E,#25D366);border-radius:14px;color:#fff;font-size:15px;font-weight:900;margin:8px 0}
+.back-hdr{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.back-btn{background:none;border:none;color:#00D4FF;font-size:26px;cursor:pointer;font-weight:900;line-height:1}
+.back-title{font-size:17px;font-weight:900}
+.flocked{background:linear-gradient(135deg,#1a0a00,#2d1500);border:2px solid #FF8C00;border-radius:16px;padding:20px;text-align:center;margin-bottom:16px}
+.empty{color:#5070A0;text-align:center;padding:24px;font-size:14px}
+.profile-hdr{background:linear-gradient(135deg,#071828,#0D2040);padding:18px 16px 22px;margin:-16px -16px 16px}
+.av-wrap{width:52px;height:52px;background:#1E3060;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;border:2px solid #00D4FF44;overflow:hidden;position:relative;flex-shrink:0}
+.av-edit{position:absolute;bottom:0;right:0;background:#00D4FF;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px}
+.inv-code{font-size:26px;font-weight:900;color:#00D4FF;letter-spacing:5px;font-family:monospace;text-align:center;margin:8px 0}
+.rank-card{background:#071828;border:1px solid #0D2A4A;border-radius:14px;padding:14px;margin-bottom:10px}
+.rank-card.me{border-color:#00D4FF44}
+</style>
 </head>
 <body>
-  <div id="root"></div>
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script>
-    // Persistent storage using localStorage
-    window.storage = {
-      get: async (key) => {
-        try {
-          const val = localStorage.getItem(key);
-          return val ? { key, value: val } : null;
-        } catch(e) { return null; }
-      },
-      set: async (key, value) => {
-        try { localStorage.setItem(key, value); return { key, value }; } catch(e) { return null; }
-      },
-      delete: async (key) => {
-        try { localStorage.removeItem(key); return { key, deleted: true }; } catch(e) { return null; }
-      },
-      list: async (prefix) => {
-        try {
-          const keys = Object.keys(localStorage).filter(k => !prefix || k.startsWith(prefix));
-          return { keys };
-        } catch(e) { return { keys: [] }; }
-      }
-    };
-  </script>
-  <script type="text/babel" data-presets="react">
-    const { useState, useEffect, useRef } = React;
 
-    const VIP_LEVELS = [
-      { level: 1, price: 750,   daily: 30,    videos: 5,  color: "#CD853F", label: "Bronze"    },
-      { level: 2, price: 1500,  daily: 75,    videos: 8,  color: "#A8A8C8", label: "Prata"     },
-      { level: 3, price: 3000,  daily: 180,   videos: 10, color: "#FFD700", label: "Ouro"      },
-      { level: 4, price: 6000,  daily: 400,   videos: 12, color: "#00CED1", label: "Platina"   },
-      { level: 5, price: 12000, daily: 900,   videos: 15, color: "#9B59B6", label: "Diamante"  },
-      { level: 6, price: 24000, daily: 1800,  videos: 18, color: "#E74C3C", label: "Rubi"      },
-      { level: 7, price: 48000, daily: 4000,  videos: 20, color: "#2ECC71", label: "Esmeralda" },
-      { level: 8, price: 96000, daily: 9000,  videos: 25, color: "#E91E63", label: "Elite"     },
-    ];
-    const FUND_PLANS = [
-      { id:"f15",  days:15,  label:"15 Dias",  rate:12,  icon:"🌱", desc:"Entrada rápida"  },
-      { id:"f30",  days:30,  label:"30 Dias",  rate:25,  icon:"🌿", desc:"Retorno sólido"  },
-      { id:"f90",  days:90,  label:"90 Dias",  rate:70,  icon:"🌳", desc:"Alto rendimento" },
-      { id:"f210", days:210, label:"210 Dias", rate:180, icon:"💰", desc:"Máximo lucro"    },
-    ];
-    const VIDEOS = [
-      { id:1,  title:"Yaba Buluku",        artist:"Dj Tarico",     thumb:"https://picsum.photos/seed/v1/300/180"  },
-      { id:2,  title:"Wena",               artist:"Lizha James",   thumb:"https://picsum.photos/seed/v2/300/180"  },
-      { id:3,  title:"Amor",               artist:"A. Macuácua",   thumb:"https://picsum.photos/seed/v3/300/180"  },
-      { id:4,  title:"Tchu Tchu",          artist:"Mr. Bow",       thumb:"https://picsum.photos/seed/v4/300/180"  },
-      { id:5,  title:"Deixa Estar",        artist:"Neyma",         thumb:"https://picsum.photos/seed/v5/300/180"  },
-      { id:6,  title:"Zouk Mix",           artist:"Dj Cleo",       thumb:"https://picsum.photos/seed/v6/300/180"  },
-      { id:7,  title:"Saudade",            artist:"Marllen",       thumb:"https://picsum.photos/seed/v7/300/180"  },
-      { id:8,  title:"No.1 Party Anthem",  artist:"Arctic Monkeys",thumb:"https://picsum.photos/seed/v8/300/180"  },
-      { id:9,  title:"Salamo Salamo",      artist:"BTS",           thumb:"https://picsum.photos/seed/v9/300/180"  },
-      { id:10, title:"Aprovação MZM",      artist:"MZN Official",  thumb:"https://picsum.photos/seed/v10/300/180" },
-    ];
-    const WITHDRAW_AMOUNTS = [100, 400, 2000, 5000, 10000];
-    const ADMIN_PHONE = "864378323";
-    const ADMIN_PIN   = "3545";
-    const SUPPORT_NUM = "258864378323";
-    const MIN_FUND    = 500;
-    const MIN_WITHDRAW = 100;
-    const fmt     = n  => Math.abs(n).toLocaleString("pt-MZ");
-    const fmtFull = n  => fmt(n) + " MT";
-    const today   = () => new Date().toLocaleDateString("pt-MZ");
-    const nowTime = () => {
-      const moz = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Maputo" }));
-      return String(moz.getHours()).padStart(2,"0") + ":" + String(moz.getMinutes()).padStart(2,"0");
-    };
-    function withdrawStatus() {
-      const moz = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Maputo" }));
-      const day = moz.getDay(), hour = moz.getHours();
-      const t = String(hour).padStart(2,"0") + ":" + String(moz.getMinutes()).padStart(2,"0");
-      if (day===0||day===6) return { ok:false, msg:"Só Seg–Sex · Hoje é fim-de-semana" };
-      if (hour<10)  return { ok:false, msg:"Abre às 10:00 · Agora: "+t };
-      if (hour>=18) return { ok:false, msg:"Fechou às 18:00 · Amanhã às 10:00" };
-      return { ok:true, msg:"Aberto · Fecha às 18:00 ("+t+")" };
+<!-- SPLASH -->
+<div id="pg-splash" class="page on">
+  <svg width="80" height="80" viewBox="0 0 100 100" fill="none" style="margin-bottom:14px">
+    <circle cx="50" cy="50" r="48" fill="#071828" stroke="#00D4FF" stroke-width="2"/>
+    <circle cx="50" cy="50" r="36" fill="#0D2040" opacity="0.8"/>
+    <text x="50" y="47" text-anchor="middle" fill="#E8F4FF" font-size="15" font-weight="900" font-family="Calibri">MZ</text>
+    <text x="50" y="62" text-anchor="middle" fill="#00D4FF" font-size="10" font-weight="700" font-family="Calibri">INVEST</text>
+  </svg>
+  <div class="sp-name">MZ<span>INVESTMENT</span></div>
+  <div class="sp-sub">MOÇAMBIQUE</div>
+  <div class="sp-track"><div class="sp-bar" id="sp-bar"></div></div>
+  <div class="sp-pct" id="sp-pct">0%</div>
+</div>
+
+<!-- LOGIN -->
+<div id="pg-login" class="page">
+  <div class="acard">
+    <div style="text-align:center;margin-bottom:4px"><svg width="48" height="48" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="48" fill="#071828" stroke="#00D4FF" stroke-width="2"/><text x="50" y="47" text-anchor="middle" fill="#E8F4FF" font-size="15" font-weight="900" font-family="Calibri">MZ</text><text x="50" y="62" text-anchor="middle" fill="#00D4FF" font-size="10" font-weight="700" font-family="Calibri">INVEST</text></svg></div>
+    <div class="abrand">MZ<span>INVESTMENT</span></div>
+    <div class="atag">Plataforma de Investimento · Moçambique</div>
+    <div class="fld"><label>📱 Número de celular</label>
+      <div class="ph-row"><span class="ph-flag">🇲🇿 +258</span><input type="tel" id="l-phone" maxlength="9" placeholder="84 000 0000"/></div></div>
+    <div class="fld"><label>🔐 PIN</label><input type="password" id="l-pin" maxlength="4" placeholder="••••"/></div>
+    <div class="err" id="l-err"></div>
+    <button class="btn-p" id="l-btn" onclick="doLogin()">Entrar →</button>
+    <div class="alink">Não tens conta? <span onclick="pg('pg-register')">Regista-te aqui</span></div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="pg-register" class="page">
+  <div class="acard">
+    <div style="text-align:center;margin-bottom:4px"><svg width="48" height="48" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="48" fill="#071828" stroke="#00D4FF" stroke-width="2"/><text x="50" y="47" text-anchor="middle" fill="#E8F4FF" font-size="15" font-weight="900" font-family="Calibri">MZ</text><text x="50" y="62" text-anchor="middle" fill="#00D4FF" font-size="10" font-weight="700" font-family="Calibri">INVEST</text></svg></div>
+    <div class="abrand">MZ<span>INVESTMENT</span></div>
+    <div class="atag">Criar nova conta</div>
+    <div class="fld"><label>👤 Nome completo</label><input type="text" id="r-name" placeholder="Ex: João Silva"/></div>
+    <div class="fld"><label>📱 Número de celular</label>
+      <div class="ph-row"><span class="ph-flag">🇲🇿 +258</span><input type="tel" id="r-phone" maxlength="9" placeholder="84 000 0000"/></div></div>
+    <div class="fld"><label>🔐 PIN (4 dígitos)</label><input type="password" id="r-pin" maxlength="4" placeholder="••••"/></div>
+    <div class="fld"><label>🔐 Confirmar PIN</label><input type="password" id="r-pin2" maxlength="4" placeholder="••••"/></div>
+    <div class="fld"><label>🔗 Código de convite (opcional)</label><input type="text" id="r-ref" placeholder="Ex: MZ123456" style="text-transform:uppercase"/></div>
+    <div class="err" id="r-err"></div>
+    <button class="btn-p" id="r-btn" onclick="doRegister()">Criar Conta →</button>
+    <div class="alink">Já tens conta? <span onclick="pg('pg-login')">Entrar aqui</span></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="pg-main" class="page">
+  <div class="hdr">
+    <div class="hdr-top">
+      <div><div class="greeting" id="greeting">Olá 👋</div><div id="vip-sm" style="font-size:12px;margin-top:2px"></div></div>
+      <button class="btn-out" onclick="logout()">Sair</button>
+    </div>
+    <div class="bal-card"><div class="bal-lbl">Saldo (MZN)</div><div class="bal-num" id="hdr-bal">0</div></div>
+  </div>
+
+  <div id="t-home" class="tab on">
+    <div class="strow" id="home-stats"></div>
+    <div class="alert" id="no-vip" style="display:none">⚠️ Activa um VIP para ganhar. <span onclick="goTab('t-vips','n-vips')">Activar →</span></div>
+    <div class="card" onclick="goTab('t-fund','n-none')" style="cursor:pointer;display:flex;align-items:center;gap:12px">
+      <div style="font-size:30px">📈</div>
+      <div><div style="font-size:14px;font-weight:900">Fundo de Investimento</div><div style="color:#7090C0;font-size:13px">Retornos até 180%</div></div>
+      <div style="color:#00D4FF;margin-left:auto;font-size:20px">›</div>
+    </div>
+    <div class="hmenu" id="home-menu"></div>
+  </div>
+
+  <div id="t-videos" class="tab">
+    <div class="card" style="margin-bottom:16px">
+      <div style="font-size:17px;font-weight:900;text-align:center;margin-bottom:8px">Lista de tarefas</div>
+      <div id="wday-warn" style="display:none;background:#2d1500;border:1px solid #FF8C00;border-radius:10px;padding:10px;color:#FF8C00;font-size:14px;font-weight:900;text-align:center;margin-bottom:8px">🔒 Tarefas disponíveis apenas Seg–Sex</div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;text-align:center;padding:14px;background:#0D2040;border-radius:12px"><div style="font-size:34px;font-weight:900" id="t-rem">0</div><div style="color:#7090C0;font-size:13px;margin-top:4px">Restantes</div></div>
+        <div style="flex:1;text-align:center;padding:14px;background:#0D2040;border-radius:12px"><div style="font-size:34px;font-weight:900" id="t-done">0</div><div style="color:#7090C0;font-size:13px;margin-top:4px">Concluídas</div></div>
+      </div>
+    </div>
+    <div class="alert" id="no-vip2" style="display:none">Activa um VIP para desbloquear as tarefas!</div>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+
+  <div id="t-vips" class="tab">
+    <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:16px">💎 Níveis VIP</div>
+    <div id="vip-list"></div>
+  </div>
+
+  <div id="t-wallet" class="tab">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:17px;font-weight:900">Retirada</div>
+      <div style="color:#00D4FF;font-size:14px;cursor:pointer" onclick="showWdHist()">Histórico</div>
+    </div>
+    <div style="background:#0D2040;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;margin-bottom:18px;font-size:15px"><span>e-Mola</span><span id="w-phone">—</span></div>
+    <div style="text-align:center;margin-bottom:14px"><div style="color:#7090C0;font-size:13px">Saldo disponível</div><div style="color:#00D4FF;font-size:36px;font-weight:900" id="w-bal">0 MZN</div></div>
+    <div class="wd-banner" id="wd-banner">🔒 A verificar...</div>
+    <div style="font-size:15px;font-weight:900;margin-bottom:12px">Valor da retirada MZN</div>
+    <div class="wd-amts" id="wd-amts"></div>
+    <button class="btn-wd" onclick="submitWd()">🐇 Solicitar Retirada</button>
+    <div class="card" style="border-color:#FFD70044"><div style="color:#FFD700;font-size:15px;font-weight:900;margin-bottom:8px">⚠️ Taxa de Levantamento</div><div style="color:#C8D8F0;font-size:14px;line-height:2">• Taxa: <strong style="color:#FF6B6B">10%</strong><br>• Ex: 1.000 MT → recebes <strong style="color:#2ECC71">900 MT</strong></div></div>
+    <div class="card"><div style="color:#7090C0;font-size:14px;line-height:2">📌 <strong style="color:#C8D8F0">Regras:</strong><br>• 1 levantamento/dia · Seg–Sex 10h–18h<br>• Mín: 100 MT · Máx: 10.000 MT</div></div>
+  </div>
+
+  <div id="t-profile" class="tab">
+    <div class="profile-hdr">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+        <div style="font-size:22px;cursor:pointer" onclick="goTab('t-notifs','n-none');renderNotifs()">🔔<span id="notif-dot" style="display:none;width:8px;height:8px;background:#E74C3C;border-radius:50%;display:inline-block;vertical-align:middle;margin-left:3px"></span></div>
+        <div style="color:#00D4FF;font-size:14px;cursor:pointer" onclick="goTab('t-wallet','n-wallet')">💳 Minha carteira</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div class="av-wrap" onclick="document.getElementById('av-file').click()"><span id="av-icon">👤</span><img id="av-img" style="display:none;width:100%;height:100%;object-fit:cover"/><div class="av-edit">✏️</div></div>
+        <input type="file" id="av-file" accept="image/*" style="display:none" onchange="handlePhoto(event)"/>
+        <div><div style="font-weight:900;font-size:15px" id="p-phone">—</div><div id="p-vip-tag"></div></div>
+      </div>
+      <div style="background:#0D2040;border-radius:12px;padding:14px;text-align:center"><div style="font-size:22px;font-weight:900" id="p-bal">0</div><div style="color:#7090C0;font-size:13px;margin-top:2px">Saldo (MZN)</div></div>
+    </div>
+    <div class="strow" id="p-stats"></div>
+    <div class="hmenu" id="p-menu"></div>
+  </div>
+
+  <div id="t-deposit" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-vips','n-vips')">‹</button><div class="back-title">💳 Depósito</div></div>
+    <div id="dep-vip-box"></div>
+    <div class="card"><div class="ctit">📋 Transfere para:</div>
+      <div class="dep-num-box"><div style="color:#7090C0;font-size:12px;margin-bottom:6px">e-Mola</div><div class="dep-num">86 437 8323</div><div style="color:#00D4FF;font-size:14px;margin-top:4px">João Aguiar</div></div>
+      <div style="color:#7090C0;font-size:14px;line-height:2">1️⃣ Transfere via e-Mola<br>2️⃣ Envia comprovativo via WhatsApp<br>3️⃣ Aguarda aprovação</div>
+    </div>
+    <a class="btn-wa" id="dep-wa-btn" href="https://wa.me/258864378323?text=Ol%C3%A1%20MZInvestment%2C%20fiz%20um%20dep%C3%B3sito%20e%20quero%20enviar%20o%20comprovativo." target="_blank" rel="noopener noreferrer" onclick="window.open(this.href,'_blank');return false;">💬 Enviar Comprovativo via WhatsApp</a>
+    <button class="btn-p" onclick="submitDep()">📤 Confirmar Pedido</button>
+  </div>
+
+  <div id="t-fund" class="tab">
+    <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:16px">📈 Fundo de Investimento</div>
+    <div class="subtabs"><div class="stab on" id="ft-browse" onclick="switchFT('browse')">Planos</div><div class="stab" id="ft-invest" onclick="switchFT('invest')">Investir</div><div class="stab" id="ft-mine" onclick="switchFT('mine')">Os meus</div></div>
+    <div id="f-browse"></div><div id="f-invest" style="display:none"></div><div id="f-mine" style="display:none"></div>
+  </div>
+
+  <div id="t-notifs" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-profile','n-profile')">‹</button><div class="back-title">🔔 Notificações</div><button style="margin-left:auto;background:transparent;border:1px solid #1E3060;border-radius:8px;color:#5070A0;font-size:12px;padding:4px 10px" onclick="markRead()">Marcar lido</button></div>
+    <div id="notif-list"></div>
+  </div>
+
+  <div id="t-pinfo" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-profile','n-profile')">‹</button><div class="back-title">Informações Pessoais</div></div>
+    <div class="card"><div id="pinfo-rows"></div></div>
+    <div class="card"><div class="ctit">🔐 Alterar PIN</div>
+      <div class="fld"><label>PIN actual</label><input type="password" id="pin-old" maxlength="4" placeholder="••••"/></div>
+      <div class="fld"><label>Novo PIN</label><input type="password" id="pin-new" maxlength="4" placeholder="••••"/></div>
+      <div class="fld"><label>Confirmar novo PIN</label><input type="password" id="pin-new2" maxlength="4" placeholder="••••"/></div>
+      <button class="btn-p" onclick="changePin()">Alterar PIN</button>
+    </div>
+  </div>
+
+  <div id="t-invite" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-home','n-home')">‹</button><div class="back-title">👥 Convidar Amigos</div></div>
+    <div class="card" style="text-align:center;background:linear-gradient(135deg,#071828,#0D2040);border-color:#00D4FF33">
+      <div style="font-size:44px;margin-bottom:8px">🔗</div>
+      <div style="color:#7090C0;font-size:13px;margin-bottom:6px">O teu código de convite</div>
+      <div class="inv-code" id="inv-code">—</div>
+      <div class="card" style="margin:10px 0"><div style="color:#7090C0;font-size:13px;margin-bottom:4px">🔗 Link da plataforma</div><div style="color:#00D4FF;font-size:12px;word-break:break-all;font-family:monospace" id="inv-link">—</div></div>
+      <div class="card" style="margin:10px 0;text-align:left">
+        <div style="color:#FFD700;font-size:14px;font-weight:900;margin-bottom:10px">💰 Bónus por indicação</div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #0D2040;font-size:13px"><span style="color:#7090C0">1ª indicação com VIP</span><span style="color:#2ECC71;font-weight:900">+50 MT</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #0D2040;font-size:13px"><span style="color:#7090C0">2ª indicação com VIP</span><span style="color:#2ECC71;font-weight:900">+75 MT</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #0D2040;font-size:13px"><span style="color:#7090C0">3ª indicação com VIP</span><span style="color:#2ECC71;font-weight:900">+100 MT</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #0D2040;font-size:13px"><span style="color:#7090C0">4ª indicação com VIP</span><span style="color:#2ECC71;font-weight:900">+150 MT</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span style="color:#7090C0">5ª indicação com VIP</span><span style="color:#2ECC71;font-weight:900">+200 MT 🔓 Fundo</span></div>
+      </div>
+      <div style="color:#7090C0;font-size:14px;margin-bottom:10px;line-height:1.8">Com <strong style="color:#FFD700">5 amigos</strong> com VIP activo desbloqueas o Fundo!</div>
+      <div style="color:#7090C0;font-size:13px" id="inv-prog-txt">0/5</div>
+      <div style="background:#1a2a40;border-radius:10px;height:8px;overflow:hidden;margin:8px 0"><div style="height:100%;background:linear-gradient(90deg,#004080,#00D4FF);border-radius:10px" id="inv-prog"></div></div>
+      <a class="btn-wa" id="inv-wa" href="#" target="_blank">💬 Partilhar via WhatsApp</a>
+      <button class="btn-p" onclick="copyCode()">📋 Copiar Código</button>
+    </div>
+  </div>
+
+  <div id="t-team" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-home','n-home')">‹</button><div class="back-title">📈 Relatório da Equipa</div></div>
+    <div class="card"><div class="ctit">A tua equipa</div><div id="team-lbl" style="color:#7090C0;font-size:14px;margin-bottom:10px">0/5</div><div style="background:#0D2040;border-radius:10px;height:10px;overflow:hidden;margin-bottom:12px"><div style="height:100%;background:linear-gradient(90deg,#004080,#00D4FF);border-radius:10px" id="team-prog"></div></div><div id="team-msg"></div></div>
+    <div id="team-list"></div>
+  </div>
+
+  <div id="t-ranking" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-home','n-home')">‹</button><div class="back-title">🏆 Ranking</div></div>
+    <div class="card" style="text-align:center;margin-bottom:14px"><div style="font-size:36px;margin-bottom:4px">🏆</div><div style="color:#FFD700;font-size:15px;font-weight:900">Top Membros MZInvestment</div></div>
+    <div id="ranking-list"></div>
+  </div>
+
+  <div id="t-wdhist" class="tab">
+    <div class="back-hdr"><button class="back-btn" onclick="goTab('t-wallet','n-wallet')">‹</button><div class="back-title">Histórico de retiradas</div></div>
+    <div id="wd-hist"></div>
+  </div>
+
+  <div id="t-suporte" class="tab">
+    <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:16px">💬 Suporte</div>
+    <div class="card" style="text-align:center"><div style="font-size:44px;margin-bottom:8px">📲</div><div style="font-size:15px;font-weight:900;margin-bottom:4px">Baixar a App MZInvestment</div>
+      <div style="display:flex;gap:10px;margin:12px 0">
+        <button style="flex:1;padding:12px 8px;background:#0D2040;border:1px solid #00D4FF55;border-radius:12px;color:#fff;font-size:14px;font-weight:900" onclick="alert('Android:\\n1. Abre no Chrome\\n2. Menu ⋮ → Adicionar ao ecrã inicial\\n3. Toca Adicionar ✅')">🤖 Android</button>
+        <button style="flex:1;padding:12px 8px;background:#0D2040;border:1px solid #00D4FF55;border-radius:12px;color:#fff;font-size:14px;font-weight:900" onclick="alert('iPhone:\\n1. Abre no Safari\\n2. Toca 📤 → Adicionar ao ecrã inicial\\n3. Toca Adicionar ✅')">🍎 iPhone</button>
+      </div>
+    </div>
+    <div class="card"><div style="background:#0D2040;border-radius:10px;padding:14px;text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:900;letter-spacing:3px;font-family:monospace">86 437 8323</div><div style="color:#7090C0;font-size:13px;margin-top:4px">João Aguiar · Seg–Sex · 08:00–20:00</div></div>
+      <a class="btn-wa" href="https://wa.me/258864378323?text=Ol%C3%A1%20MZInvestment%2C%20preciso%20de%20ajuda." target="_blank">💬 Falar no WhatsApp</a>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="ni on" id="n-home" onclick="goTab('t-home','n-home')"><div class="ni-ic">🏠</div><div class="ni-lb">Lar</div><div class="ni-dot"></div></div>
+    <div class="ni" id="n-videos" onclick="goTab('t-videos','n-videos')"><div class="ni-ic">📋</div><div class="ni-lb">Tarefa</div><div class="ni-dot"></div></div>
+    <div class="ni" id="n-vips" onclick="goTab('t-vips','n-vips')"><div class="ni-ic">💎</div><div class="ni-lb">VIP</div><div class="ni-dot"></div></div>
+    <div class="ni" id="n-wallet" onclick="goTab('t-wallet','n-wallet')"><div class="ni-ic">💰</div><div class="ni-lb">Lucro</div><div class="ni-dot"></div></div>
+    <div class="ni" id="n-profile" onclick="goTab('t-profile','n-profile')"><div class="ni-ic">👤</div><div class="ni-lb">Eu</div><div class="ni-dot"></div></div>
+  </nav>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div id="player">
+  <div class="pl-hdr">
+    <button class="pl-back" onclick="closePlayer()">‹</button>
+    <div><div class="pl-title" id="pl-title">—</div><div style="color:#7090C0;font-size:13px" id="pl-artist">—</div></div>
+    <div class="pl-done-badge" id="pl-done">✅ Concluído</div>
+  </div>
+  <iframe id="pl-iframe" allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe>
+  <div class="pl-body">
+    <div class="cd-card" id="cd-card">
+      <div style="color:#7090C0;font-size:14px;margin-bottom:8px">Tempo para concluir a tarefa</div>
+      <div class="cd-num" id="cd-num">15</div>
+      <div style="color:#5070A0;font-size:14px;margin-top:4px">segundos</div>
+      <div style="color:#2ECC71;font-size:16px;font-weight:900;margin-top:10px" id="cd-earn">+0 MT ao completar</div>
+    </div>
+    <div class="done-card" id="done-card">
+      <div style="font-size:46px;margin-bottom:8px">🎉</div>
+      <div style="color:#fff;font-size:20px;font-weight:900;margin-bottom:6px">Tarefa Concluída!</div>
+      <div style="color:#A8FFD0;font-size:16px;font-weight:700" id="done-amt">+0 MT creditados!</div>
+      <div style="color:#7090C0;font-size:13px;margin-top:8px;line-height:1.7">O vídeo continua a tocar.<br>Volta atrás para outra tarefa.</div>
+    </div>
+    <div class="card"><div class="ctit">🎵 Informações da tarefa</div>
+      <div class="irow"><span class="ilbl">🎤 Artista</span><span class="ival" id="i-artist">—</span></div>
+      <div class="irow"><span class="ilbl">🎵 Título</span><span class="ival" id="i-title">—</span></div>
+      <div class="irow"><span class="ilbl">💎 VIP</span><span class="ival" id="i-vip">—</span></div>
+      <div class="irow"><span class="ilbl">💰 Recompensa</span><span class="ival" style="color:#2ECC71" id="i-rwd">—</span></div>
+      <div class="irow"><span class="ilbl">✅ Concluídas</span><span class="ival" id="i-done">—</span></div>
+      <div class="irow" style="border:none"><span class="ilbl">⏳ Restantes</span><span class="ival" id="i-rem">—</span></div>
+    </div>
+    <button class="btn-back" onclick="closePlayer()">‹ Voltar às tarefas</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="pg-admin" class="page">
+  <div class="adm-hdr">
+    <div><div style="font-size:15px;font-weight:900">🛡️ Painel Admin</div><div style="font-size:12px;color:#9B59B6;margin-top:2px">MZInvestment · João Aguiar</div></div>
+    <div style="display:flex;gap:8px;align-items:center"><div id="adm-badge" style="background:#E74C3C;color:#fff;border-radius:50%;width:22px;height:22px;display:none;align-items:center;justify-content:center;font-size:11px;font-weight:900">0</div><button style="background:#2d0a5e;border:1px solid #9B59B6;border-radius:10px;color:#C8A0FF;font-size:12px;padding:5px 10px" onclick="logout()">Sair</button></div>
+  </div>
+  <div class="adm-tabs">
+    <div class="atab on" onclick="admTab('dashboard')">📊 Resumo</div>
+    <div class="atab" onclick="admTab('deposits')">💳 Depósitos</div>
+    <div class="atab" onclick="admTab('withdrawals')">💸 Levantar</div>
+    <div class="atab" onclick="admTab('credit')">➕ Creditar</div>
+    <div class="atab" onclick="admTab('users')">👥 Utilizadores</div>
+  </div>
+  <div class="adm-body">
+    <div id="adm-dashboard"></div>
+    <div id="adm-deposits" style="display:none"></div>
+    <div id="adm-withdrawals" style="display:none"></div>
+    <div id="adm-credit" style="display:none"></div>
+    <div id="adm-users" style="display:none"></div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div id="confirm"><div class="ccard"><div style="font-size:30px;margin-bottom:10px">⚠️</div><div class="cmsg" id="c-msg">—</div><div class="cbtns"><button class="cbno" onclick="closeConfirm()">Cancelar</button><button class="cbyes" id="c-yes">Confirmar</button></div></div></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPA_URL="https://xltsswpobwgjuwebjlsp.supabase.co";
+const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhsdHNzd3BvYndnanV3ZWJqbHNwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODA5MTcwNCwiZXhwIjoyMDkzNjY3NzA0fQ.nAzDailPOQt8HXSfqvZVJboB3CMEMXb11mE_8SmIgEo";
+const ADMIN_PHONE="864378323",ADMIN_PIN="3545",SUPPORT="258864378323";
+const BASE_URL="https://bit.ly/Mzinvest";
+const WD_AMTS=[100,500,1000,2000,5000,10000];
+const MIN_FUND=500;
+let db;try{db=supabase.createClient(SUPA_URL,SUPA_KEY);}catch(e){db=null;}
+const VIPS=[{l:1,p:750,d:30,v:5,c:"#CD853F",n:"Bronze"},{l:2,p:1500,d:75,v:8,c:"#A8A8C8",n:"Prata"},{l:3,p:3000,d:180,v:10,c:"#FFD700",n:"Ouro"},{l:4,p:6000,d:400,v:12,c:"#00CED1",n:"Platina"},{l:5,p:12000,d:900,v:15,c:"#9B59B6",n:"Diamante"},{l:6,p:24000,d:1800,v:18,c:"#E74C3C",n:"Rubi"},{l:7,p:48000,d:4000,v:20,c:"#2ECC71",n:"Esmeralda"},{l:8,p:96000,d:9000,v:25,c:"#E91E63",n:"Elite"}];
+const FUNDS=[{id:"f15",days:15,label:"15 Dias",rate:12,icon:"🌱",desc:"Entrada rápida"},{id:"f30",days:30,label:"30 Dias",rate:25,icon:"🌿",desc:"Retorno sólido"},{id:"f90",days:90,label:"90 Dias",rate:70,icon:"🌳",desc:"Alto rendimento"},{id:"f210",days:210,label:"210 Dias",rate:180,icon:"💰",desc:"Máximo lucro"}];
+const VIDEOS=[
+  {id:1,t:"Blinding Lights",a:"The Weeknd",yt:"4NRXx6U8ABQ",th:"https://i.ytimg.com/vi/4NRXx6U8ABQ/hqdefault.jpg"},
+  {id:2,t:"Shape of You",a:"Ed Sheeran",yt:"JGwWNGJdvx8",th:"https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg"},
+  {id:3,t:"Believer",a:"Imagine Dragons",yt:"7wtfhZwyrcc",th:"https://i.ytimg.com/vi/7wtfhZwyrcc/hqdefault.jpg"},
+  {id:4,t:"Levitating",a:"Dua Lipa",yt:"TUVcZfQe-Kw",th:"https://i.ytimg.com/vi/TUVcZfQe-Kw/hqdefault.jpg"},
+  {id:5,t:"Love Yourself",a:"Justin Bieber",yt:"oyEuk8j8imI",th:"https://i.ytimg.com/vi/oyEuk8j8imI/hqdefault.jpg"},
+  {id:6,t:"Save Your Tears",a:"The Weeknd",yt:"LIIDh-qI9oI",th:"https://i.ytimg.com/vi/LIIDh-qI9oI/hqdefault.jpg"},
+  {id:7,t:"Bad Habits",a:"Ed Sheeran",yt:"orJSJGHjBLI",th:"https://i.ytimg.com/vi/orJSJGHjBLI/hqdefault.jpg"},
+  {id:8,t:"Butter",a:"BTS",yt:"WMweEpGlu_U",th:"https://i.ytimg.com/vi/WMweEpGlu_U/hqdefault.jpg"},
+  {id:9,t:"Dynamite",a:"BTS",yt:"gdZLi9oWNZg",th:"https://i.ytimg.com/vi/gdZLi9oWNZg/hqdefault.jpg"},
+  {id:10,t:"STAY",a:"The Kid LAROI",yt:"hCuMWrfXG4E",th:"https://i.ytimg.com/vi/hCuMWrfXG4E/hqdefault.jpg"},
+  {id:11,t:"drivers license",a:"Olivia Rodrigo",yt:"ZmDBbnmKpqQ",th:"https://i.ytimg.com/vi/ZmDBbnmKpqQ/hqdefault.jpg"},
+  {id:12,t:"Easy On Me",a:"Adele",yt:"U3ASj1L6_sY",th:"https://i.ytimg.com/vi/U3ASj1L6_sY/hqdefault.jpg"},
+  {id:13,t:"As It Was",a:"Harry Styles",yt:"H5v3kku4y6Q",th:"https://i.ytimg.com/vi/H5v3kku4y6Q/hqdefault.jpg"},
+  {id:14,t:"Anti-Hero",a:"Taylor Swift",yt:"b1kbLwvqugk",th:"https://i.ytimg.com/vi/b1kbLwvqugk/hqdefault.jpg"},
+  {id:15,t:"Flowers",a:"Miley Cyrus",yt:"G7KNmW9a75Y",th:"https://i.ytimg.com/vi/G7KNmW9a75Y/hqdefault.jpg"},
+  {id:16,t:"Heat Waves",a:"Glass Animals",yt:"mRD0-GxqHVo",th:"https://i.ytimg.com/vi/mRD0-GxqHVo/hqdefault.jpg"},
+  {id:17,t:"Yaba Buluku",a:"Dj Tarico",yt:"vqoiN5KMrOs",th:"https://i.ytimg.com/vi/vqoiN5KMrOs/hqdefault.jpg"},
+  {id:18,t:"Jerusalema",a:"Master KG",yt:"HGMDMFTMNkE",th:"https://i.ytimg.com/vi/HGMDMFTMNkE/hqdefault.jpg"},
+  {id:19,t:"Cruel Summer",a:"Taylor Swift",yt:"ic8j13piAhQ",th:"https://i.ytimg.com/vi/ic8j13piAhQ/hqdefault.jpg"},
+  {id:20,t:"Calm Down",a:"Rema & Selena Gomez",yt:"WXmmgQpCbSE",th:"https://i.ytimg.com/vi/WXmmgQpCbSE/hqdefault.jpg"},
+];
+const FPOOLS=FUNDS.map(f=>({...f,cur:Math.floor(Math.random()*60+20),inv:Math.floor(Math.random()*40+15)}));
+const REF_BONUS=[0,50,75,100,150,200]; // bonus by referral number (1st=50, 2nd=75, etc)
+let U=null,done=[],wdAmt=null,depVip=null,fundPlan=null,myInv=[],earnings=[];
+const fmt=n=>Math.abs(n).toLocaleString("pt-MZ");
+const ff=n=>fmt(n)+" MT";
+const today=()=>new Date().toLocaleDateString("pt-MZ");
+const tkey=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Maputo"}));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();};
+const now2=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Maputo"}));return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");};
+const isWday=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Maputo"})).getDay();return d>=1&&d<=5;};
+const wdStat=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Maputo"})),dy=d.getDay(),h=d.getHours(),t=String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(dy===0||dy===6)return{ok:false,msg:"Só Seg–Sex · Hoje é fim-de-semana"};if(h<10)return{ok:false,msg:"Abre às 10:00 · Agora: "+t};if(h>=18)return{ok:false,msg:"Fechou às 18:00 · Amanhã às 10:00"};return{ok:true,msg:"Aberto · Fecha às 18:00 ("+t+")"};};
+const DB={
+  get:async p=>{
+    // Try Supabase first
+    if(db){
+      try{
+        const{data}=await db.from("users").select("*").eq("phone",p).single();
+        if(data) return data;
+      }catch(e){}
     }
-    function isWeekday() {
-      const moz = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Maputo" }));
-      const day = moz.getDay();
-      return day >= 1 && day <= 5;
+    // Fallback: check localStorage
+    try{
+      const users=JSON.parse(localStorage.getItem("mz-local-users")||"[]");
+      return users.find(u=>u.phone===p)||null;
+    }catch(e){return null;}
+  },
+  create:async u=>{if(!db)return null;try{const{data,error}=await db.from("users").insert([u]).select().single();if(error){console.error("DB create error:",error);return null;}return data;}catch(e){console.error("DB create exception:",e);return null;}},
+  update:async(p,d)=>{
+    // Try Supabase
+    if(db){try{await db.from("users").update(d).eq("phone",p);}catch(e){}}
+    // Always update localStorage too
+    try{
+      const users=JSON.parse(localStorage.getItem("mz-local-users")||"[]");
+      const idx=users.findIndex(u=>u.phone===p);
+      if(idx>=0){users[idx]={...users[idx],...d};localStorage.setItem("mz-local-users",JSON.stringify(users));}
+    }catch(e){}
+  },
+  allUsers:async()=>{
+    let dbUsers=[];
+    if(db){try{const{data}=await db.from("users").select("*").order("created_at",{ascending:false});dbUsers=data||[];}catch(e){}}
+    try{
+      const localUsers=JSON.parse(localStorage.getItem("mz-local-users")||"[]");
+      // Merge: prefer DB users, add local-only users
+      const dbPhones=new Set(dbUsers.map(u=>u.phone));
+      const onlyLocal=localUsers.filter(u=>!dbPhones.has(u.phone));
+      return [...dbUsers,...onlyLocal];
+    }catch(e){return dbUsers;}
+  },
+  txCreate:async t=>{if(!db)return null;try{const{data}=await db.from("transactions").insert([t]).select().single();return data;}catch(e){return null;}},
+  txUpdate:async(id,d)=>{if(!db)return;try{await db.from("transactions").update(d).eq("id",id);}catch(e){}},
+  txAll:async()=>{if(!db)return[];try{const{data}=await db.from("transactions").select("*").order("created_at",{ascending:false});return data||[];}catch(e){return[];}},
+};
+function toast(msg,type="s"){const t=document.getElementById("toast");t.textContent=msg;t.className=type;t.style.display="block";setTimeout(()=>t.style.display="none",3200);}
+function pg(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+  document.getElementById(id)?.classList.add("on");
+  // Pre-fill ref code when going to register
+  if(id==="pg-register"){
+    const ref=sessionStorage.getItem("mz-ref-code");
+    if(ref){setTimeout(()=>{const el=document.getElementById("r-ref");if(el)el.value=ref.toUpperCase();},50);}
+  }
+}
+function goTab(tid,nid){document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));document.getElementById(tid)?.classList.add("on");if(nid&&nid!=="n-none"){document.querySelectorAll(".ni").forEach(n=>n.classList.remove("on"));document.getElementById(nid)?.classList.add("on");}}
+function showConfirm(msg,cb){document.getElementById("c-msg").textContent=msg;document.getElementById("c-yes").onclick=()=>{document.getElementById("confirm").classList.remove("on");cb();};document.getElementById("confirm").classList.add("on");}
+function closeConfirm(){document.getElementById("confirm").classList.remove("on");}
+function mapU(u){
+  let notifs=u.notifications||[];
+  let taskHist=u.task_history||{};
+  let teamMem=u.team_members||[];
+  try{if(typeof notifs==="string")notifs=JSON.parse(notifs);}catch(e){notifs=[];}
+  try{if(typeof taskHist==="string")taskHist=JSON.parse(taskHist);}catch(e){taskHist={};}
+  try{if(typeof teamMem==="string")teamMem=JSON.parse(teamMem);}catch(e){teamMem=[];}
+  return{...u,vip:u.vip_level?VIPS[u.vip_level-1]:null,balance:parseFloat(u.balance)||0,referrals:u.referrals||0,totalEarned:parseFloat(u.total_earned)||0,refCode:u.ref_code,notifications:notifs,taskHistory:taskHist,teamMembers:teamMem};
+}
+async function syncU(patch){Object.assign(U,patch);const d={};if(patch.balance!==undefined)d.balance=patch.balance;if(patch.vip!==undefined){d.vip_level=patch.vip?.l||null;if(patch.vip)d.activated_at=today();}if(patch.totalEarned!==undefined)d.total_earned=patch.totalEarned;if(patch.notifications!==undefined)d.notifications=patch.notifications;if(patch.taskHistory!==undefined)d.task_history=patch.taskHistory;if(patch.tutorialDone!==undefined)d.tutorial_done=patch.tutorialDone;if(patch.photo!==undefined)d.photo=patch.photo;if(patch.pin!==undefined)d.pin=patch.pin;if(Object.keys(d).length>0)await DB.update(U.phone,d);updateUI();}
+(function(){
+  let p=0;
+  const bar=document.getElementById("sp-bar"),pct=document.getElementById("sp-pct");
+  const iv=setInterval(()=>{
+    p+=2;
+    if(p>=100){p=100;clearInterval(iv);setTimeout(()=>pg("pg-login"),400);}
+    bar.style.width=p+"%";pct.textContent=p+"%";
+  },40);
+})();
+async function doLogin(){
+  const ph=document.getElementById("l-phone").value.trim(),pin=document.getElementById("l-pin").value.trim(),err=document.getElementById("l-err");
+  err.style.display="none";
+  if(ph===ADMIN_PHONE&&pin===ADMIN_PIN){await loadAdmin();pg("pg-admin");return;}
+  const btn=document.getElementById("l-btn");btn.disabled=true;btn.textContent="A entrar...";
+  const u=await DB.get(ph);btn.disabled=false;btn.textContent="Entrar →";
+  if(!u||u.pin!==pin){err.textContent="Número ou PIN incorrectos.";err.style.display="block";return;}
+  if(u.blocked){err.textContent="Conta bloqueada. Contacta: +258 86 437 8323";err.style.display="block";return;}
+  U=mapU(u);try{done=JSON.parse(localStorage.getItem("mzd-"+U.phone+"-"+tkey())||"[]");}catch(e){done=[];}
+  loadMain();pg("pg-main");
+}
+async function doRegister(){
+  const nm=document.getElementById("r-name").value.trim(),ph=document.getElementById("r-phone").value.trim(),pi=document.getElementById("r-pin").value.trim(),pi2=document.getElementById("r-pin2").value.trim(),ref=document.getElementById("r-ref").value.trim().toUpperCase(),err=document.getElementById("r-err");
+  err.style.display="none";
+  if(!nm){err.textContent="Insere o teu nome.";err.style.display="block";return;}
+  if(ph.length<9){err.textContent="Número inválido.";err.style.display="block";return;}
+  if(pi.length<4){err.textContent="PIN deve ter 4 dígitos.";err.style.display="block";return;}
+  if(pi!==pi2){err.textContent="PINs não coincidem.";err.style.display="block";return;}
+  const btn=document.getElementById("r-btn");btn.disabled=true;btn.textContent="A criar conta...";
+  const ex=await DB.get(ph);
+  if(ex){err.textContent="Número já registado.";err.style.display="block";btn.disabled=false;btn.textContent="Criar Conta →";return;}
+  const rc="MZ"+Math.floor(100000+Math.random()*900000);
+  const notif=[{id:1,msg:"Bem-vindo à MZInvestment! 🎉 Activa um VIP para começar a ganhar.",time:now2(),date:today(),read:false}];
+  const nu={phone:ph,pin:pi,name:nm,balance:0,referrals:0,ref_code:rc,total_earned:0,week_earned:0,month_earned:0,activated_at:today(),photo:"",lang:"pt",blocked:false,tutorial_done:false,task_history:{},notifications:notif,team_members:[]};
+  if(ref)nu.invited_by=ref;
+  const saved=await DB.create(nu);
+  if(!saved){err.textContent="Erro ao criar conta. Verifica a ligação e tenta novamente.";err.style.display="block";btn.disabled=false;btn.textContent="Criar Conta →";return;}
+  if(ref){try{const{data:ru}=await db.from("users").select("*").eq("ref_code",ref).single();if(ru){const newRefCount=(ru.referrals||0)+1;const bonus=REF_BONUS[newRefCount]||0;const newBal=(parseFloat(ru.balance)||0)+bonus;const bonusMsg=bonus>0?" Bónus de "+ff(bonus)+" creditado! 💰":"";const nn=[...(ru.notifications||[]),{id:Date.now(),msg:"👥 "+nm+" registou-se com o teu código! "+newRefCount+"/5."+bonusMsg,time:now2(),date:today(),read:false}];const patch={referrals:newRefCount,notifications:nn};if(bonus>0){patch.balance=newBal;patch.total_earned=(parseFloat(ru.total_earned)||0)+bonus;}await DB.update(ru.phone,patch);}}catch(e){}}
+  U=mapU(saved);done=[];loadMain();pg("pg-main");btn.disabled=false;btn.textContent="Criar Conta →";
+}
+function logout(){U=null;done=[];wdAmt=null;earnings=[];pg("pg-login");}
+function loadMain(){renderHome();renderVips();renderVideos();renderWd();renderFund();renderInvite();updateUI();}
+function updateUI(){
+  if(!U)return;
+  document.getElementById("greeting").textContent="Olá, "+U.name.split(" ")[0]+" 👋";
+  document.getElementById("hdr-bal").textContent=fmt(U.balance);
+  const vs=document.getElementById("vip-sm");vs.textContent=U.vip?"⭐ VIP "+U.vip.l+" – "+U.vip.n:"Sem VIP activo";vs.style.color=U.vip?U.vip.c:"#4A7FFF";
+  document.getElementById("w-phone").textContent=U.phone;
+  document.getElementById("w-bal").textContent=fmt(U.balance)+" MZN";
+  document.getElementById("p-phone").textContent=U.phone;
+  document.getElementById("p-bal").textContent=fmt(U.balance);
+  const pvt=document.getElementById("p-vip-tag");pvt.innerHTML=U.vip?`<div style="background:${U.vip.c};border-radius:6px;padding:2px 10px;font-size:12px;font-weight:900;color:#000;display:inline-block;margin-top:4px">T${U.vip.l}</div>`:"";
+  const ws=wdStat();const wb=document.getElementById("wd-banner");wb.textContent=(ws.ok?"✅":"🔒")+" "+ws.msg;wb.className="wd-banner "+(ws.ok?"wd-open":"wd-closed");
+  const rem=Math.max(0,(U.vip?.v||0)-done.length);document.getElementById("t-rem").textContent=rem;document.getElementById("t-done").textContent=done.length;
+  document.getElementById("wday-warn").style.display=isWday()?"none":"block";
+  document.getElementById("no-vip").style.display=U.vip?"none":"block";
+  document.getElementById("no-vip2").style.display=U.vip?"none":"block";
+  const te=earnings.filter(e=>e.a>0).reduce((s,e)=>s+e.a,0);
+  const stats=[["Ganhos hoje",fmt(te)],["Total ganho",fmt(U.totalEarned)],["Indicações",U.referrals+"/5"],["Tarefas",done.length+"/"+(U.vip?.v||0)]];
+  document.getElementById("home-stats").innerHTML=stats.map(([l,v])=>`<div class="stcard"><div class="stv">${v}</div><div class="stl">${l}</div></div>`).join("");
+  document.getElementById("p-stats").innerHTML=`<div class="stcard"><div class="stv">${U.referrals}/5</div><div class="stl">Indicações VIP</div></div><div class="stcard"><div class="stv">${done.length}/${U.vip?.v||0}</div><div class="stl">Tarefas hoje</div></div><div class="stcard"><div class="stv" style="font-size:12px">${ff(U.totalEarned)}</div><div class="stl">Total ganho</div></div><div class="stcard"><div class="stv" style="font-size:12px">${U.activatedAt||today()}</div><div class="stl">Membro desde</div></div>`;
+  const un=(U.notifications||[]).filter(n=>!n.read).length;const nd=document.getElementById("notif-dot");if(nd)nd.style.display=un>0?"inline-block":"none";
+  document.getElementById("pinfo-rows").innerHTML=`<div class="irow"><span class="ilbl">👤 Nome</span><span class="ival">${U.name}</span></div><div class="irow"><span class="ilbl">📱 Número e-Mola</span><span class="ival">+258 ${U.phone}</span></div><div class="irow"><span class="ilbl">📅 Activado</span><span class="ival">${U.activatedAt||today()}</span></div><div class="irow"><span class="ilbl">💎 VIP</span><span class="ival" style="color:${U.vip?.c||"#7090C0"}">${U.vip?"VIP "+U.vip.l+" – "+U.vip.n:"Sem VIP"}</span></div><div class="irow"><span class="ilbl">👥 Indicações</span><span class="ival">${U.referrals}/5</span></div><div class="irow" style="border:none"><span class="ilbl">🔗 Código</span><span class="ival" style="color:#00D4FF">${U.refCode||"—"}</span></div>`;
+  if(U.photo){document.getElementById("av-img").src=U.photo;document.getElementById("av-img").style.display="block";document.getElementById("av-icon").style.display="none";}
+}
+function renderHome(){
+  const items=[["👤","Inf. pessoais","goTab('t-pinfo','n-none')"],["💳","Depósito","goTab('t-deposit','n-none')"],["💸","Levantamento","goTab('t-wallet','n-wallet')"],["📈","Equipa","goTab('t-team','n-none');renderTeam()"],["👥","Convidar","goTab('t-invite','n-none')"],["📈","Fundo","goTab('t-fund','n-none')"],["🏆","Ranking","goTab('t-ranking','n-none');renderRanking()"],["❓","Ajuda","goTab('t-suporte','n-none')"],["📲","Baixar APP","goTab('t-suporte','n-none')"],["🚪","Sair","logout()"]];
+  const html=items.map(([ic,lb,ac])=>`<div class="hmitem" onclick="${ac}"><div class="hmicon">${ic}</div><div class="hmlbl">${lb}</div></div>`).join("");
+  document.getElementById("home-menu").innerHTML=html;
+  document.getElementById("p-menu").innerHTML=html;
+}
+function renderVips(){
+  document.getElementById("vip-list").innerHTML=VIPS.map(v=>{
+    const act=U.vip?.l===v.l;
+    return `<div class="vip-card" style="border-color:${act?v.c:"#1E3060"}"><div class="vip-hd"><div class="vip-tag" style="background:${v.c}">VIP ${v.l}</div><div class="vip-nm" style="color:${v.c}">${v.n}</div>${act?'<div style="margin-left:auto;color:#2ECC71;font-size:13px">✅ Activo</div>':""}</div><div class="irow"><span class="ilbl">💳 Depósito</span><span class="ival">${ff(v.p)}</span></div><div class="irow"><span class="ilbl">💰 Ganho/dia</span><span class="ival" style="color:#00D4FF">${ff(v.d)}</span></div><div class="irow"><span class="ilbl">🎬 Tarefas/dia</span><span class="ival">${v.v}</span></div><div class="irow" style="border:none"><span class="ilbl">💵 Por tarefa</span><span class="ival">${ff(Math.floor(v.d/v.v))}</span></div>${!act?`<button class="btn-vip" style="background:${v.c}" onclick="activVip(${v.l})">Activar VIP ${v.l} – ${ff(v.p)}</button>`:""}</div>`;
+  }).join("");
+}
+async function activVip(l){
+  const v=VIPS[l-1];
+  if((U.balance||0)>=v.p){await syncU({balance:U.balance-v.p,vip:v});earnings.push({desc:"✅ VIP "+v.l+" activado",a:-v.p,date:today()});toast("VIP "+v.l+" "+v.n+" activado! 🚀");renderVips();goTab("t-home","n-home");}
+  else{depVip=v;
+    document.getElementById("dep-vip-box").innerHTML=`<div class="vip-card" style="border-color:${v.c};margin-bottom:14px"><div style="color:${v.c};font-size:15px;font-weight:900;margin-bottom:8px">VIP ${v.l} – ${v.n}</div><div class="irow" style="border:none"><span class="ilbl">Valor</span><span class="ival" style="color:#FFD700">${ff(v.p)}</span></div></div>`;
+    const waMsg="Olá MZInvestment! 👋\nQuero fazer depósito para VIP "+v.l+" ("+ff(v.p)+")\nNome: "+U.name+"\nNúmero: +258 "+U.phone+"\nVou enviar o comprovativo em seguida.";
+    const waBtn=document.getElementById("dep-wa-btn");
+    if(waBtn){waBtn.href="https://wa.me/"+SUPPORT+"?text="+encodeURIComponent(waMsg);waBtn.onclick=function(){window.open(this.href,"_blank");return false;};}
+    goTab("t-deposit","n-none");}
+}
+function renderVideos(){
+  if(!U.vip){document.getElementById("vgrid").innerHTML="";return;}
+  document.getElementById("vgrid").innerHTML=VIDEOS.slice(0,U.vip.v).map(v=>{
+    const dk=done.includes(v.id);
+    return `<div class="vcard ${dk?"done":""}" onclick="${dk?"":"openVid("+v.id+")"}"><img src="${v.th}" alt="${v.t}" loading="lazy"/><div class="vbadge">T${U.vip.l}</div>${!dk?`<div class="vplay"><div class="vplay-btn">▶</div></div>`:""} ${dk?`<div class="vdone">✓</div>`:""}<div class="vinfo"><div class="vtit">${v.t}</div><div class="vart">${v.a}</div><div class="vrwd" style="color:${dk?"#2ECC71":"#00D4FF"}">${dk?"✅ Concluído":"MZN +"+Math.floor(U.vip.d/U.vip.v)}</div></div></div>`;
+  }).join("");
+}
+let cdTimer=null;
+function openVid(id){
+  if(!U.vip){toast("Activa um VIP primeiro!","e");return;}
+  if(!isWday()){toast("Tarefas só Seg–Sex!","e");return;}
+  if(done.includes(id)){toast("Já assistido hoje!","e");return;}
+  if(done.length>=U.vip.v){toast("Limite diário atingido!","e");return;}
+  const v=VIDEOS.find(x=>x.id===id);if(!v)return;
+  document.getElementById("pl-title").textContent=v.t;document.getElementById("pl-artist").textContent=v.a;
+  document.getElementById("pl-done").style.display="none";
+  document.getElementById("pl-iframe").src="https://www.youtube.com/embed/"+v.yt+"?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin="+encodeURIComponent(window.location.origin);
+  document.getElementById("i-artist").textContent=v.a;document.getElementById("i-title").textContent=v.t;
+  document.getElementById("i-vip").textContent="VIP "+U.vip.l+" – "+U.vip.n;
+  const rwd=Math.floor(U.vip.d/U.vip.v);
+  document.getElementById("i-rwd").textContent="+"+ff(rwd);document.getElementById("cd-earn").textContent="+"+ff(rwd)+" ao completar";document.getElementById("done-amt").textContent="+"+ff(rwd)+" creditados!";
+  document.getElementById("cd-card").style.display="block";document.getElementById("done-card").style.display="none";document.getElementById("cd-num").style.color="#00D4FF";
+  document.getElementById("player").classList.add("on");startCd(id,v,rwd);
+}
+function startCd(id,v,rwd){
+  let t=15;document.getElementById("cd-num").textContent=t;
+  document.getElementById("cd-num").style.color="#00D4FF";
+  if(cdTimer)clearInterval(cdTimer);
+  // Wait 2 seconds for video to load before starting countdown
+  setTimeout(()=>{
+  cdTimer=setInterval(async()=>{
+    t--;const num=document.getElementById("cd-num");if(num){num.textContent=t;num.style.color=t<=5?"#E74C3C":"#00D4FF";}
+    document.getElementById("i-done").textContent=done.length+" / "+(U.vip?.v||0);document.getElementById("i-rem").textContent=Math.max(0,(U.vip?.v||0)-done.length);
+    if(t<=0){
+      clearInterval(cdTimer);cdTimer=null;done.push(id);
+      try{localStorage.setItem("mzd-"+U.phone+"-"+tkey(),JSON.stringify(done));}catch(e){}
+      const th={...U.taskHistory};th[tkey()]=(th[tkey()]||0)+rwd;
+      await syncU({balance:U.balance+rwd,totalEarned:U.totalEarned+rwd,taskHistory:th});
+      earnings.push({desc:"🎬 "+v.t,a:rwd,date:today()});
+      document.getElementById("cd-card").style.display="none";document.getElementById("done-card").style.display="block";document.getElementById("pl-done").style.display="block";
+      document.getElementById("i-done").textContent=done.length+" / "+(U.vip?.v||0);document.getElementById("i-rem").textContent=Math.max(0,(U.vip?.v||0)-done.length);
+      renderVideos();toast("+"+ff(rwd)+" ganhos! 💰");
     }
-    function todayKey() {
-      const moz = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Maputo" }));
-      return moz.getFullYear()+"-"+(moz.getMonth()+1)+"-"+moz.getDate();
-    }
-    const MOCK_USERS = [
-      { phone:"840000001", pin:"1234", name:"Ana Mafalda",  vip:VIP_LEVELS[1], balance:1850, commission:320, referrals:5, totalEarned:51264, weekEarned:2007, monthEarned:68221, refCode:"MZ123456", activatedAt:"01/05/2025" },
-      { phone:"860000002", pin:"5678", name:"Carlos Sitoe", vip:VIP_LEVELS[0], balance:320,  commission:0,   referrals:2, totalEarned:12000, weekEarned:500,  monthEarned:3200,  refCode:"MZ789012", activatedAt:"15/03/2025" },
-    ];
-
-    // ── STYLES ──
-    const S = {
-      splash:{ minHeight:"100vh", background:"#030B1A", display:"flex", alignItems:"center", justifyContent:"center" },
-      splashGlow:{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:200, height:200, background:"radial-gradient(circle,#00D4FF22 0%,transparent 70%)", borderRadius:"50%", pointerEvents:"none" },
-      splashName:{ fontSize:38, fontWeight:900, color:"#E8F4FF", letterSpacing:4 },
-      splashTrack:{ width:220, height:4, background:"#0D2040", borderRadius:10, margin:"36px auto 8px", overflow:"hidden" },
-      splashFill:{ height:"100%", background:"linear-gradient(90deg,#004080,#00D4FF)", borderRadius:10 },
-      authWrap:{ minHeight:"100vh", background:"#030B1A", display:"flex", alignItems:"center", justifyContent:"center", padding:16 },
-      authCard:{ background:"#071828", border:"1px solid #0D2A4A", borderRadius:24, padding:28, width:"100%", maxWidth:400 },
-      authBrand:{ fontSize:26, fontWeight:900, color:"#E8F4FF", textAlign:"center", marginBottom:4 },
-      authTagline:{ color:"#3A6090", fontSize:12, textAlign:"center", marginBottom:24 },
-      fw:{ marginBottom:16 },
-      fl:{ color:"#5070A0", fontSize:13, marginBottom:6, display:"block", fontWeight:700 },
-      input:{ width:"100%", background:"#0D2040", border:"1px solid #1A3A60", borderRadius:12, padding:"12px 14px", color:"#C8D8F0", fontSize:15, outline:"none", boxSizing:"border-box" },
-      flag:{ background:"#0D2040", border:"1px solid #1A3A60", borderRadius:12, padding:"12px 10px", color:"#C8D8F0", fontSize:13, whiteSpace:"nowrap" },
-      btnP:{ width:"100%", padding:14, background:"linear-gradient(135deg,#0050B0,#00D4FF)", border:"none", borderRadius:14, color:"#fff", fontWeight:800, fontSize:16, cursor:"pointer", marginTop:8 },
-      errBox:{ background:"#2d0a0a", border:"1px solid #E74C3C", borderRadius:10, padding:"10px 14px", color:"#FF6B6B", fontSize:13, marginBottom:8 },
-      app:{ minHeight:"100vh", background:"#030B1A", color:"#E8F4FF", maxWidth:430, margin:"0 auto", position:"relative" },
-      ic:{ background:"#071828", border:"1px solid #0D2A4A", borderRadius:14, padding:14, marginBottom:12 },
-      ir:{ display:"flex", justifyContent:"space-between", padding:"7px 0", borderBottom:"1px solid #0D2040", fontSize:15, fontWeight:700 },
-      vc:{ background:"#071828", border:"2px solid", borderRadius:16, padding:16, marginBottom:14 },
-      vb:{ borderRadius:8, padding:"3px 8px", fontSize:11, fontWeight:800, color:"#000" },
-      fc:{ background:"#071828", border:"1px solid #0D2A4A", borderRadius:16, padding:16, marginBottom:14 },
-      pt:{ background:"#0D2040", borderRadius:10, height:6, overflow:"hidden" },
-      pf:{ height:"100%", background:"linear-gradient(90deg,#004080,#00D4FF)", borderRadius:10 },
-      pr:{ background:"#0D2040", borderRadius:10, height:8, overflow:"hidden" },
-      prf:{ height:"100%", background:"linear-gradient(90deg,#004080,#00D4FF)", borderRadius:10 },
-      ov:{ position:"fixed", top:0, left:0, right:0, bottom:0, background:"rgba(3,11,26,0.96)", zIndex:999, display:"flex", alignItems:"center", justifyContent:"center", padding:24 },
-      ovc:{ background:"#071828", border:"1px solid #00D4FF44", borderRadius:24, width:"100%", maxWidth:360 },
-      nav:{ position:"fixed", bottom:0, left:"50%", transform:"translateX(-50%)", width:"100%", maxWidth:430, background:"#040E1C", borderTop:"1px solid #0D2A4A", display:"flex", padding:"8px 0 12px", zIndex:100 },
-      ni:{ flex:1, textAlign:"center", cursor:"pointer", position:"relative" },
-      nd:{ width:4, height:4, background:"#00D4FF", borderRadius:"50%", margin:"2px auto 0" },
-      al:{ background:"#0D1A30", border:"1px solid #1A3A6A", borderRadius:12, padding:14, color:"#7090C0", fontSize:14, marginBottom:16 },
-      wdb:{ background:"#071828", border:"1px solid", borderRadius:10, padding:"10px 14px", marginBottom:14 },
-      tx:{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"12px 0", borderBottom:"1px solid #0D2040" },
-      pr2:{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"10px 0", borderBottom:"1px solid #0D2040" },
-      bta:{ background:"#1A6B3A", border:"1px solid #2ECC71", borderRadius:8, color:"#2ECC71", fontWeight:700, cursor:"pointer", padding:"6px 10px", fontSize:12 },
-      btr:{ background:"#2d0a0a", border:"1px solid #E74C3C", borderRadius:8, color:"#E74C3C", fontWeight:700, cursor:"pointer", padding:"6px 10px", fontSize:12 },
-      at:{ borderRadius:20, padding:"6px 12px", fontSize:12, fontWeight:700, cursor:"pointer", border:"1px solid", whiteSpace:"nowrap" },
-      st:{ display:"flex", borderBottom:"1px solid #0D2A4A", marginBottom:16 },
-      stb:{ flex:1, textAlign:"center", padding:"10px 0", fontSize:14, fontWeight:700, cursor:"pointer" },
-    };
-
-    function IRow({ label, value, accent }) {
-      return <div style={S.ir}><span style={{ color:"#7090C0" }}>{label}</span><strong style={{ color:accent||"#C8D8F0" }}>{value}</strong></div>;
-    }
-    function StatusBadge({ status }) {
-      const cfg = { pending:["⏳ Pendente","#FFD700"], approved:["✅ Aprovado","#2ECC71"], rejected:["❌ Rejeitado","#E74C3C"] };
-      const [lbl, col] = cfg[status]||["","#666"];
-      return <div style={{ color:col, fontSize:11, fontWeight:700 }}>{lbl}</div>;
-    }
-    function Toast({ t }) {
-      return <div style={{ position:"fixed", bottom:90, left:"50%", transform:"translateX(-50%)", padding:"12px 24px", borderRadius:30, color:"#fff", fontWeight:700, fontSize:14, zIndex:9999, whiteSpace:"nowrap", boxShadow:"0 4px 30px rgba(0,180,255,0.3)", background:t.type==="error"?"#C0392B":"#1A6B3A" }}>{t.msg}</div>;
-    }
-
-    function App() {
-      const [appState, setAppState] = useState({
-        screen:"splash", user:null, users:MOCK_USERS,
-        pendingDeposits:[
-          { id:"D001", userId:"840000001", name:"Ana Mafalda",  phone:"840000001", amount:1500, vip:2, time:"09:14", date:today(), status:"pending" },
-          { id:"D002", userId:"860000002", name:"Carlos Sitoe", phone:"860000002", amount:750,  vip:1, time:"10:32", date:today(), status:"pending" },
-        ],
-        pendingWithdrawals:[
-          { id:"W001", userId:"840000001", name:"Ana Mafalda", phone:"840000001", amount:500, time:"11:05", date:today(), status:"pending" },
-        ],
-        allTransactions:[],
-      });
-      const setState = patch => setAppState(s => ({ ...s, ...patch }));
-      const [splashPct, setSplashPct] = useState(0);
-      const [storageReady, setStorageReady] = useState(false);
-
-      useEffect(() => {
-        async function loadUsers() {
-          try {
-            const r = await window.storage.get("mzinv-users");
-            if (r && r.value) { const saved = JSON.parse(r.value); if (saved && saved.length > 0) setAppState(s => ({ ...s, users:saved })); }
-          } catch(e) {}
-          setStorageReady(true);
-        }
-        loadUsers();
-      }, []);
-
-      useEffect(() => {
-        if (!storageReady) return;
-        window.storage.set("mzinv-users", JSON.stringify(appState.users)).catch(()=>{});
-      }, [appState.users, storageReady]);
-
-      useEffect(() => {
-        const t = setInterval(() => setSplashPct(p => {
-          if (p >= 100) { clearInterval(t); setTimeout(() => setState({ screen:"login" }), 400); return 100; }
-          return p + 2;
-        }), 40);
-        return () => clearInterval(t);
-      }, []);
-
-      const { screen } = appState;
-      if (screen==="splash")   return <Splash pct={splashPct} />;
-      if (screen==="login")    return <LoginScreen    appState={appState} setState={setState} />;
-      if (screen==="register") return <RegisterScreen appState={appState} setState={setState} />;
-      if (screen==="admin")    return <AdminPanel      appState={appState} setState={setState} />;
-      return <MainApp appState={appState} setState={setState} />;
-    }
-
-    function Splash({ pct }) {
-      return (
-        <div style={S.splash}>
-          <div style={{ textAlign:"center", position:"relative" }}>
-            <div style={S.splashGlow} />
-            <div style={{ fontSize:72, marginBottom:12 }}>💎</div>
-            <div style={S.splashName}>MZ<span style={{ color:"#00D4FF" }}>INVESTMENT</span></div>
-            <div style={{ fontSize:11, color:"#3A6090", letterSpacing:8, marginTop:4, textTransform:"uppercase" }}>MOÇAMBIQUE</div>
-            <div style={S.splashTrack}><div style={{ ...S.splashFill, width:pct+"%" }} /></div>
-            <div style={{ color:"#3A6090", fontSize:13 }}>{pct}%</div>
-          </div>
-        </div>
-      );
-    }
-
-    function LoginScreen({ appState, setState }) {
-      const [phone, setPhone] = useState("");
-      const [pin, setPin] = useState("");
-      const [err, setErr] = useState("");
-      const doLogin = () => {
-        setErr("");
-        if (phone===ADMIN_PHONE && pin===ADMIN_PIN) { setState({ screen:"admin" }); return; }
-        const found = appState.users.find(u => u.phone===phone && u.pin===pin);
-        if (!found) { setErr("Número ou PIN incorrectos."); return; }
-        setState({ screen:"main", user:{ ...found } });
-      };
-      return (
-        <div style={S.authWrap}>
-          <div style={S.authCard}>
-            <div style={S.authBrand}>💎 MZ<span style={{ color:"#00D4FF" }}>INVESTMENT</span></div>
-            <div style={S.authTagline}>Plataforma de Investimento · Moçambique</div>
-            <div style={S.fw}>
-              <div style={S.fl}>📱 Número de celular</div>
-              <div style={{ display:"flex", gap:8 }}>
-                <span style={S.flag}>🇲🇿 +258</span>
-                <input style={{ ...S.input, flex:1 }} placeholder="84 000 0000" type="tel" maxLength={9} value={phone} onChange={e=>setPhone(e.target.value.replace(/\D/g,""))} />
-              </div>
-            </div>
-            <div style={S.fw}>
-              <div style={S.fl}>🔐 PIN</div>
-              <input style={S.input} type="password" placeholder="••••" maxLength={4} value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,""))} />
-            </div>
-            {err && <div style={S.errBox}>{err}</div>}
-            <button style={S.btnP} onClick={doLogin}>Entrar →</button>
-            <div style={{ textAlign:"center", marginTop:16 }}>
-              <span style={{ color:"#5070A0", fontSize:14 }}>Não tens conta? </span>
-              <span style={{ color:"#00D4FF", fontWeight:700, cursor:"pointer", fontSize:14 }} onClick={()=>setState({ screen:"register" })}>Regista-te aqui</span>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    function RegisterScreen({ appState, setState }) {
-      const [form, setForm] = useState({ name:"", phone:"", pin:"", pin2:"" });
-      const [err, setErr] = useState("");
-
-      const doRegister = () => {
-        setErr("");
-        if (!form.name.trim()) return setErr("Insere o teu nome completo.");
-        if (form.phone.length < 9) return setErr("Número inválido.");
-        if (form.pin.length < 4) return setErr("PIN deve ter 4 dígitos.");
-        if (form.pin !== form.pin2) return setErr("Os PINs não coincidem.");
-        if (appState.users.find(u => u.phone===form.phone)) return setErr("Número já registado.");
-        const refCode = "MZ" + Math.floor(100000 + Math.random()*900000);
-        const newUser = { phone:form.phone, pin:form.pin, name:form.name, vip:null, balance:0, commission:0, referrals:0, totalEarned:0, weekEarned:0, monthEarned:0, refCode, activatedAt:today() };
-        setState({ users:[...appState.users, newUser], screen:"main", user:newUser });
-      };
-
-      return (
-        <div style={S.authWrap}>
-          <div style={S.authCard}>
-            <div style={S.authBrand}>💎 MZ<span style={{ color:"#00D4FF" }}>INVESTMENT</span></div>
-            <div style={S.authTagline}>Criar nova conta</div>
-            <div style={S.fw}><div style={S.fl}>👤 Nome completo</div><input style={S.input} placeholder="Ex: João Silva" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} /></div>
-            <div style={S.fw}>
-              <div style={S.fl}>📱 Número de celular</div>
-              <div style={{ display:"flex", gap:8 }}>
-                <span style={S.flag}>🇲🇿 +258</span>
-                <input style={{ ...S.input, flex:1 }} placeholder="84 000 0000" type="tel" maxLength={9} value={form.phone} onChange={e=>setForm({...form,phone:e.target.value.replace(/\D/g,"")})} />
-              </div>
-            </div>
-            <div style={S.fw}><div style={S.fl}>🔐 PIN (4 dígitos)</div><input style={S.input} type="password" placeholder="••••" maxLength={4} value={form.pin} onChange={e=>setForm({...form,pin:e.target.value.replace(/\D/g,"")})} /></div>
-            <div style={S.fw}><div style={S.fl}>🔐 Confirmar PIN</div><input style={S.input} type="password" placeholder="••••" maxLength={4} value={form.pin2} onChange={e=>setForm({...form,pin2:e.target.value.replace(/\D/g,"")})} /></div>
-            {err && <div style={S.errBox}>{err}</div>}
-            <button style={S.btnP} onClick={doRegister}>Criar Conta →</button>
-            <div style={{ textAlign:"center", marginTop:16 }}>
-              <span style={{ color:"#5070A0", fontSize:14 }}>Já tens conta? </span>
-              <span style={{ color:"#00D4FF", fontWeight:700, cursor:"pointer", fontSize:14 }} onClick={()=>setState({ screen:"login" })}>Entrar aqui</span>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    function AdminPanel({ appState, setState }) {
-      const [aTab, setATab] = useState("dashboard");
-      const [cPhone, setCPhone] = useState("");
-      const [cAmt, setCAmt] = useState("");
-      const [cNote, setCNote] = useState("");
-      const [toast, setToast] = useState(null);
-      const showToast = (msg, type="success") => { setToast({msg,type}); setTimeout(()=>setToast(null),3000); };
-      const { pendingDeposits, pendingWithdrawals, users, allTransactions } = appState;
-      const pendDep = pendingDeposits.filter(d=>d.status==="pending");
-      const pendWd  = pendingWithdrawals.filter(w=>w.status==="pending");
-
-      const approveDeposit = (dep) => {
-        const pd = appState.pendingDeposits.map(d => d.id===dep.id ? {...d,status:"approved"} : d);
-        const us = appState.users.map(u => u.phone===dep.userId ? {...u,balance:(u.balance||0)+dep.amount,vip:VIP_LEVELS[dep.vip-1],totalEarned:(u.totalEarned||0)+dep.amount} : u);
-        const at = [...appState.allTransactions, {...dep,type:"deposit",status:"approved",approvedAt:nowTime()}];
-        setState({ pendingDeposits:pd, users:us, allTransactions:at });
-        const msg = encodeURIComponent("✅ DEPÓSITO APROVADO\n👤 "+dep.name+"\n📱 "+dep.phone+"\n💰 "+dep.amount+" MT\n💎 VIP "+dep.vip+" activado\n🕐 "+dep.time);
-        window.open("https://wa.me/"+SUPPORT_NUM+"?text="+msg, "_blank");
-        showToast("Depósito de "+dep.name+" aprovado!");
-      };
-      const rejectDeposit  = (dep) => { setState({ pendingDeposits:appState.pendingDeposits.map(d=>d.id===dep.id?{...d,status:"rejected"}:d) }); showToast("Rejeitado","error"); };
-      const approveWithdrawal = (wd) => {
-        const pw = appState.pendingWithdrawals.map(w=>w.id===wd.id?{...w,status:"approved"}:w);
-        const at = [...appState.allTransactions, {...wd,type:"withdrawal",status:"approved",approvedAt:nowTime()}];
-        setState({ pendingWithdrawals:pw, allTransactions:at });
-        const msg = encodeURIComponent("✅ LEVANTAMENTO APROVADO\n👤 "+wd.name+"\n📱 "+wd.phone+"\n💰 "+wd.amount+" MT\n🏦 e-Mola\n🕐 "+wd.time);
-        window.open("https://wa.me/"+SUPPORT_NUM+"?text="+msg, "_blank");
-        showToast("Levantamento de "+wd.name+" aprovado!");
-      };
-      const rejectWithdrawal = (wd) => {
-        const us = appState.users.map(u=>u.phone===wd.userId?{...u,balance:(u.balance||0)+wd.amount}:u);
-        setState({ pendingWithdrawals:appState.pendingWithdrawals.map(w=>w.id===wd.id?{...w,status:"rejected"}:w), users:us });
-        showToast("Rejeitado. Saldo devolvido.","error");
-      };
-      const handleCredit = () => {
-        const amt = parseInt(cAmt);
-        if (!cPhone) return showToast("Insere o número","error");
-        if (!amt||amt<=0) return showToast("Valor inválido","error");
-        const found = appState.users.find(u=>u.phone===cPhone);
-        if (!found) return showToast("Utilizador não encontrado","error");
-        const us = appState.users.map(u=>u.phone===cPhone?{...u,balance:(u.balance||0)+amt,totalEarned:(u.totalEarned||0)+amt}:u);
-        const at = [...appState.allTransactions,{id:"M"+Date.now(),userId:cPhone,name:found.name,phone:cPhone,amount:amt,type:"manual_credit",status:"approved",note:cNote||"Crédito manual",date:today(),time:nowTime(),approvedAt:nowTime()}];
-        setState({ users:us, allTransactions:at });
-        setCPhone(""); setCAmt(""); setCNote("");
-        showToast(fmtFull(amt)+" creditados a "+found.name+"! ✅");
-      };
-      const totalDep = allTransactions.filter(t=>t.type==="deposit").reduce((a,t)=>a+t.amount,0);
-
-      return (
-        <div style={S.app}>
-          <div style={{ background:"linear-gradient(135deg,#1a0533,#2d0a5e)", padding:"18px 20px 14px", display:"flex", justifyContent:"space-between", alignItems:"center" }}>
-            <div>
-              <div style={{ fontSize:16, fontWeight:800, color:"#E8F4FF" }}>🛡️ Painel Admin</div>
-              <div style={{ fontSize:12, color:"#9B59B6", marginTop:2 }}>MZInvestment · João Aguiar</div>
-            </div>
-            <div style={{ display:"flex", gap:8, alignItems:"center" }}>
-              {(pendDep.length+pendWd.length)>0 && <div style={{ background:"#E74C3C", color:"#fff", borderRadius:"50%", width:22, height:22, display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:11 }}>{pendDep.length+pendWd.length}</div>}
-              <button style={{ background:"#2d0a5e", border:"1px solid #9B59B6", borderRadius:10, color:"#C8A0FF", fontSize:12, padding:"5px 10px", cursor:"pointer", fontWeight:700 }} onClick={()=>setState({ screen:"login", user:null })}>Sair</button>
-            </div>
-          </div>
-          <div style={{ padding:"16px 16px 80px" }}>
-            <div style={{ display:"flex", overflowX:"auto", gap:6, marginBottom:16, paddingBottom:4 }}>
-              {[["dashboard","📊 Resumo"],["deposits","💳 Depósitos"],["withdrawals","💸 Levantar"],["credit","➕ Creditar"],["users","👥 Utilizadores"]].map(([id,lbl])=>(
-                <div key={id} style={{ ...S.at, background:aTab===id?"#2d0a5e":"#071828", borderColor:aTab===id?"#9B59B6":"#1E3060", color:aTab===id?"#C8A0FF":"#5070A0" }} onClick={()=>setATab(id)}>{lbl}</div>
-              ))}
-            </div>
-
-            {aTab==="dashboard" && (
-              <div>
-                <div style={{ display:"flex", gap:8, marginBottom:16 }}>
-                  {[["👥",users.length,"Utilizadores","#C8A0FF"],["⏳",pendDep.length+pendWd.length,"Pendentes",(pendDep.length+pendWd.length)>0?"#E74C3C":"#C8A0FF"],["💰",fmt(totalDep),"Depositado","#2ECC71"]].map(([ic,v,l,c],i)=>(
-                    <div key={i} style={{ flex:1, background:"#071828", border:"1px solid #0D2A4A", borderRadius:14, padding:"12px 8px", textAlign:"center" }}>
-                      <div style={{ fontSize:16, marginBottom:4 }}>{ic}</div>
-                      <div style={{ fontWeight:800, color:c, fontSize:15 }}>{v}</div>
-                      <div style={{ color:"#5070A0", fontSize:10 }}>{l}</div>
-                    </div>
-                  ))}
-                </div>
-                {pendDep.length>0 && <div style={{ ...S.ic, borderColor:"#FFD70044" }}>
-                  <div style={{ color:"#FFD700", fontWeight:800, marginBottom:10 }}>⚡ {pendDep.length} Depósito(s) pendente(s)</div>
-                  {pendDep.map(d=><div key={d.id} style={S.pr2}><div><div style={{ color:"#E8F4FF", fontSize:14, fontWeight:700 }}>{d.name}</div><div style={{ color:"#7090C0", fontSize:12 }}>e-Mola · {fmtFull(d.amount)} · VIP {d.vip} · {d.time}</div></div><div style={{ display:"flex", gap:6 }}><button style={S.bta} onClick={()=>approveDeposit(d)}>✅</button><button style={S.btr} onClick={()=>rejectDeposit(d)}>❌</button></div></div>)}
-                </div>}
-                {pendWd.length>0 && <div style={{ ...S.ic, borderColor:"#00D4FF44" }}>
-                  <div style={{ color:"#00D4FF", fontWeight:800, marginBottom:10 }}>⚡ {pendWd.length} Levantamento(s) pendente(s)</div>
-                  {pendWd.map(w=><div key={w.id} style={S.pr2}><div><div style={{ color:"#E8F4FF", fontSize:14, fontWeight:700 }}>{w.name}</div><div style={{ color:"#7090C0", fontSize:12 }}>e-Mola · {fmtFull(w.amount)} · {w.time}</div></div><div style={{ display:"flex", gap:6 }}><button style={S.bta} onClick={()=>approveWithdrawal(w)}>✅</button><button style={S.btr} onClick={()=>rejectWithdrawal(w)}>❌</button></div></div>)}
-                </div>}
-                {pendDep.length===0&&pendWd.length===0&&<div style={{ ...S.ic, textAlign:"center", padding:24 }}><div style={{ fontSize:36 }}>✅</div><div style={{ color:"#5070A0", marginTop:8 }}>Sem pedidos pendentes</div></div>}
-                <div style={S.ic}>
-                  <div style={{ color:"#9B59B6", fontWeight:800, marginBottom:10 }}>Últimas transacções</div>
-                  {allTransactions.length===0?<div style={{ color:"#5070A0" }}>Nenhuma ainda</div>:allTransactions.slice().reverse().slice(0,8).map((t,i)=>(
-                    <div key={i} style={S.tx}><div><div style={{ fontSize:13, color:"#C8D8F0" }}>{t.name} · {t.type==="deposit"?"Depósito":t.type==="withdrawal"?"Levantamento":"Crédito"}</div><div style={{ fontSize:11, color:"#3A5070" }}>{t.date} {t.time}</div></div><div style={{ color:t.type==="withdrawal"?"#FF6B6B":"#2ECC71", fontWeight:700 }}>{t.type==="withdrawal"?"-":"+"}{fmtFull(t.amount)}</div></div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {aTab==="deposits" && <div>
-              {pendingDeposits.length===0?<div style={{ ...S.ic, textAlign:"center", color:"#5070A0" }}>Sem depósitos</div>:pendingDeposits.slice().reverse().map(d=>(
-                <div key={d.id} style={{ ...S.ic, borderColor:d.status==="pending"?"#FFD70044":d.status==="approved"?"#2ECC7144":"#E74C3C44" }}>
-                  <div style={{ display:"flex", justifyContent:"space-between", marginBottom:8 }}><div style={{ fontWeight:800, color:"#E8F4FF" }}>{d.name}</div><StatusBadge status={d.status} /></div>
-                  <IRow label="📱 Número" value={d.phone} /><IRow label="💰 Valor" value={fmtFull(d.amount)} accent="#FFD700" /><IRow label="💎 VIP" value={"VIP "+d.vip} /><IRow label="🕐 Hora" value={d.time+" · "+d.date} />
-                  {d.status==="pending"&&<div style={{ display:"flex", gap:8, marginTop:12 }}><button style={{ ...S.bta, flex:1, padding:10 }} onClick={()=>approveDeposit(d)}>✅ Aprovar</button><button style={{ ...S.btr, flex:1, padding:10 }} onClick={()=>rejectDeposit(d)}>❌ Rejeitar</button></div>}
-                </div>
-              ))}
-            </div>}
-
-            {aTab==="withdrawals" && <div>
-              {pendingWithdrawals.length===0?<div style={{ ...S.ic, textAlign:"center", color:"#5070A0" }}>Sem levantamentos</div>:pendingWithdrawals.slice().reverse().map(w=>(
-                <div key={w.id} style={{ ...S.ic, borderColor:w.status==="pending"?"#00D4FF44":w.status==="approved"?"#2ECC7144":"#E74C3C44" }}>
-                  <div style={{ display:"flex", justifyContent:"space-between", marginBottom:8 }}><div style={{ fontWeight:800, color:"#E8F4FF" }}>{w.name}</div><StatusBadge status={w.status} /></div>
-                  <IRow label="📱 Número" value={w.phone} /><IRow label="💸 Valor" value={fmtFull(w.amount)} accent="#00D4FF" /><IRow label="🏦 Carteira" value="e-Mola" /><IRow label="🕐 Hora" value={w.time+" · "+w.date} />
-                  {w.status==="pending"&&<div style={{ display:"flex", gap:8, marginTop:12 }}><button style={{ ...S.bta, flex:1, padding:10 }} onClick={()=>approveWithdrawal(w)}>✅ Aprovar</button><button style={{ ...S.btr, flex:1, padding:10 }} onClick={()=>rejectWithdrawal(w)}>❌ Rejeitar</button></div>}
-                </div>
-              ))}
-            </div>}
-
-            {aTab==="credit" && <div>
-              <div style={{ ...S.ic, borderColor:"#2ECC7144" }}>
-                <div style={{ color:"#2ECC71", fontWeight:800, fontSize:15, marginBottom:14 }}>➕ Creditar Saldo Manualmente</div>
-                <div style={{ color:"#7090C0", fontSize:13, marginBottom:16, lineHeight:1.7 }}>Usa esta função após confirmares um depósito. O valor é creditado directamente na conta do utilizador.</div>
-                <div style={S.fw}>
-                  <div style={S.fl}>📱 Número do utilizador</div>
-                  <input style={S.input} placeholder="Ex: 840000001" type="tel" value={cPhone} onChange={e=>setCPhone(e.target.value.replace(/\D/g,""))} />
-                  {cPhone && <div style={{ color:appState.users.find(u=>u.phone===cPhone)?"#2ECC71":"#E74C3C", fontSize:12, marginTop:4 }}>{appState.users.find(u=>u.phone===cPhone)?"✅ "+appState.users.find(u=>u.phone===cPhone).name:"❌ Não encontrado"}</div>}
-                </div>
-                <div style={S.fw}><div style={S.fl}>💰 Valor a creditar (MT)</div><input style={S.input} type="number" placeholder="Ex: 1500" value={cAmt} onChange={e=>setCAmt(e.target.value)} /></div>
-                <div style={S.fw}><div style={S.fl}>📝 Nota (opcional)</div><input style={S.input} placeholder="Ex: Depósito VIP 2" value={cNote} onChange={e=>setCNote(e.target.value)} /></div>
-                {cPhone && cAmt && parseInt(cAmt)>0 && appState.users.find(u=>u.phone===cPhone) && (
-                  <div style={{ ...S.ic, background:"#0D2040", marginBottom:12 }}>
-                    <IRow label="Utilizador" value={appState.users.find(u=>u.phone===cPhone)?.name} />
-                    <IRow label="Valor" value={fmtFull(parseInt(cAmt))} accent="#2ECC71" />
-                    <IRow label="Saldo actual" value={fmtFull(appState.users.find(u=>u.phone===cPhone)?.balance||0)} />
-                    <IRow label="Novo saldo" value={fmtFull((appState.users.find(u=>u.phone===cPhone)?.balance||0)+parseInt(cAmt))} accent="#00D4FF" />
-                  </div>
-                )}
-                <button style={{ ...S.btnP, background:"linear-gradient(135deg,#1A6B3A,#2ECC71)" }} onClick={handleCredit}>✅ Confirmar Crédito</button>
-              </div>
-              <div style={S.ic}>
-                <div style={{ color:"#9B59B6", fontWeight:800, marginBottom:10 }}>Créditos recentes</div>
-                {allTransactions.filter(t=>t.type==="manual_credit").length===0?<div style={{ color:"#5070A0" }}>Nenhum ainda</div>:allTransactions.filter(t=>t.type==="manual_credit").slice().reverse().map((t,i)=>(
-                  <div key={i} style={S.tx}><div><div style={{ fontSize:13, color:"#C8D8F0" }}>{t.name} · {t.note}</div><div style={{ fontSize:11, color:"#3A5070" }}>{t.date} {t.time}</div></div><div style={{ color:"#2ECC71", fontWeight:700 }}>+{fmtFull(t.amount)}</div></div>
-                ))}
-              </div>
-            </div>}
-
-            {aTab==="users" && <div>
-              <div style={{ color:"#7090C0", fontSize:13, marginBottom:12 }}>{users.length} utilizador(es)</div>
-              {users.map((u,i)=>(
-                <div key={i} style={S.ic}>
-                  <div style={{ display:"flex", justifyContent:"space-between", marginBottom:8 }}><div style={{ fontWeight:800, color:"#E8F4FF" }}>{u.name}</div>{u.vip?<div style={{ ...S.vb, background:u.vip.color }}>VIP {u.vip.level}</div>:<div style={{ color:"#5070A0" }}>Sem VIP</div>}</div>
-                  <IRow label="📱 Número" value={u.phone} />
-                  <IRow label="💰 Saldo" value={fmtFull(u.balance||0)} accent="#00D4FF" />
-                  <IRow label="👥 Indicações" value={u.referrals||0} />
-                </div>
-              ))}
-            </div>}
-          </div>
-          {toast && <Toast t={toast} />}
-        </div>
-      );
-    }
-
-    function MainApp({ appState, setState }) {
-      const [tab, setTab] = useState("home");
-      const [watching, setWatching] = useState(null);
-      const [vTimer, setVTimer] = useState(10);
-      const [done, setDone] = useState([]);
-      const [toast, setToast] = useState(null);
-      const [ftab, setFtab] = useState("browse");
-      const [famt, setFamt] = useState("");
-      const [fplan, setFplan] = useState(null);
-      const [myInv, setMyInv] = useState([]);
-      const [earn, setEarn] = useState([]);
-      const [wdAmt, setWdAmt] = useState(null);
-      const [selVip, setSelVip] = useState(null);
-      const [wdHist, setWdHist] = useState(false);
-      const [pools] = useState(()=>FUND_PLANS.map(p=>({...p,current:Math.floor(Math.random()*60+20),investors:Math.floor(Math.random()*40+15)})));
-      const timerRef = useRef(null);
-
-      const user = appState.user;
-      const bal  = user?.balance||0;
-      const com  = user?.commission||0;
-      const vip  = user?.vip||null;
-      const wds  = withdrawStatus();
-      const showToast = (msg,type="success")=>{ setToast({msg,type}); setTimeout(()=>setToast(null),3200); };
-      const sync = (patch)=>{ const u={...user,...patch}; setState({ user:u, users:appState.users.map(x=>x.phone===user.phone?u:x) }); };
-
-      const startVideo = (v) => {
-        if (!vip) return showToast("Activa um VIP primeiro!","error");
-        if (!isWeekday()) return showToast("As tarefas só estão disponíveis de Segunda a Sexta!","error");
-        if (done.includes(v.id)) return showToast("Já assistido hoje!","error");
-        if (done.length>=vip.videos) return showToast("Limite diário atingido!","error");
-        setWatching(v); setVTimer(10);
-        timerRef.current = setInterval(()=>setVTimer(t=>{ if(t<=1){ clearInterval(timerRef.current); finishVideo(v); return 0; } return t-1; }),1000);
-      };
-      const finishVideo = (v) => {
-        const r = Math.floor((vip?.daily||0)/(vip?.videos||1));
-        sync({ balance:(user.balance||0)+r, totalEarned:(user.totalEarned||0)+r, weekEarned:(user.weekEarned||0)+r, monthEarned:(user.monthEarned||0)+r });
-        setDone(d=>[...d,v.id]);
-        setEarn(e=>[...e,{desc:"🎬 "+v.title,amount:r,date:today()}]);
-        setTimeout(()=>{ setWatching(null); setVTimer(10); showToast("+"+fmtFull(r)+" ganhos! 💰"); },400);
-      };
-      const submitWd = () => {
-        if (!wdAmt) return showToast("Escolhe um valor","error");
-        if (!wds.ok) return showToast(wds.msg,"error");
-        if (wdAmt>bal) return showToast("Saldo insuficiente","error");
-        // Check once-per-day restriction
-        const lastWd = localStorage.getItem("mzinv-lastwd-"+(user?.phone||""));
-        if (lastWd === todayKey()) return showToast("Já efectuaste um levantamento hoje. Tenta amanhã.","error");
-        const req={ id:"W"+Date.now(), userId:user.phone, name:user.name, phone:user.phone, amount:wdAmt, time:nowTime(), date:today(), status:"pending" };
-        sync({ balance:(user.balance||0)-wdAmt });
-        setState({ pendingWithdrawals:[...appState.pendingWithdrawals,req] });
-        setEarn(e=>[...e,{desc:"⏳ Levantamento solicitado",amount:-wdAmt,date:today()}]);
-        window.open("https://wa.me/"+SUPPORT_NUM+"?text="+encodeURIComponent("💸 PEDIDO DE LEVANTAMENTO\n👤 "+user.name+"\n📱 "+user.phone+"\n💰 "+wdAmt+" MT\n🏦 e-Mola\n🕐 "+req.time),"_blank");
-        localStorage.setItem("mzinv-lastwd-"+(user?.phone||""), todayKey());
-        showToast("Pedido enviado! ✅"); setWdAmt(null);
-      };
-      const submitDep = () => {
-        if (!selVip) return;
-        const req={ id:"D"+Date.now(), userId:user.phone, name:user.name, phone:user.phone, amount:selVip.price, vip:selVip.level, time:nowTime(), date:today(), status:"pending" };
-        setState({ pendingDeposits:[...appState.pendingDeposits,req] });
-        setEarn(e=>[...e,{desc:"⏳ Dep. VIP "+selVip.level+" aguarda aprovação",amount:0,date:today()}]);
-        window.open("https://wa.me/"+SUPPORT_NUM+"?text="+encodeURIComponent("💳 NOVO DEPÓSITO\n👤 "+user.name+"\n📱 "+user.phone+"\n💰 "+selVip.price+" MT\n💎 VIP "+selVip.level+"\n🕐 "+req.time),"_blank");
-        showToast("Pedido enviado! ✅"); setSelVip(null); setTab("home");
-      };
-      const invest = () => {
-        const amt=parseInt(famt);
-        if (!fplan) return showToast("Escolhe um plano","error");
-        if (!amt||amt<MIN_FUND) return showToast("Mínimo: "+fmtFull(MIN_FUND),"error");
-        if (amt>bal+com) { showToast("Saldo insuficiente","error"); setTab("deposit"); return; }
-        if ((user?.referrals||0)<5) return showToast("Precisas de 5 indicações com VIP activo!","error");
-        const fm=Math.min(bal,amt), fc=amt-fm;
-        const profit=Math.round(amt*fplan.rate/100);
-        const mat=new Date(); mat.setDate(mat.getDate()+fplan.days);
-        sync({ balance:(user.balance||0)-fm, commission:(user.commission||0)-fc });
-        setMyInv(i=>[...i,{plan:fplan,amount:amt,profit,total:amt+profit,date:today(),maturity:mat.toLocaleDateString("pt-MZ")}]);
-        setEarn(e=>[...e,{desc:"📈 Fundo "+fplan.label,amount:-amt,date:today()}]);
-        showToast("Investimento confirmado! 📈"); setFamt(""); setFplan(null); setFtab("myinvest");
-      };
-
-      const rem = (vip?.videos||0) - done.length;
-
-      return (
-        <div style={S.app}>
-          {watching && (
-            <div style={S.ov}>
-              <div style={{ ...S.ovc, padding:0, overflow:"hidden", maxWidth:380 }}>
-                <img src={watching.thumb} alt="" style={{ width:"100%", height:200, objectFit:"cover" }} />
-                <div style={{ padding:24, textAlign:"center" }}>
-                  <div style={{ fontSize:18, fontWeight:800, color:"#E8F4FF", marginBottom:4 }}>{watching.title}</div>
-                  <div style={{ color:"#3A6090", fontSize:14, marginBottom:20 }}>{watching.artist}</div>
-                  <div style={{ fontSize:52, fontWeight:900, color:vTimer<=3?"#E74C3C":"#00D4FF", marginBottom:8 }}>{vTimer}</div>
-                  <div style={{ color:"#5070A0", fontSize:13, marginBottom:16 }}>segundos restantes</div>
-                  <div style={S.pr}><div style={{ ...S.prf, width:((10-vTimer)/10*100)+"%" }} /></div>
-                  <div style={{ color:"#7090C0", fontSize:13, marginTop:12 }}>MZN +{Math.floor((vip?.daily||0)/(vip?.videos||1))}</div>
-                  <button style={{ marginTop:16, padding:"10px 24px", background:"#C0392B", border:"none", borderRadius:10, color:"#fff", fontWeight:700, cursor:"pointer", fontSize:14 }} onClick={()=>{ clearInterval(timerRef.current); setWatching(null); }}>Cancelar</button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <nav style={S.nav}>
-            {[["home","🏠","Lar"],["videos","📋","Tarefa"],["vips","💎","VIP"],["wallet","💰","Lucro"],["profile","👤","Eu"]].map(([id,ic,lbl])=>(
-              <div key={id} style={{ ...S.ni, color:tab===id?"#00D4FF":"#3A5070" }} onClick={()=>setTab(id)}>
-                <div style={{ fontSize:22 }}>{ic}</div>
-                <div style={{ fontSize:9, marginTop:2, fontWeight:700 }}>{lbl}</div>
-                {tab===id&&<div style={S.nd}/>}
-              </div>
-            ))}
-          </nav>
-
-          <div style={{ padding:"16px 16px 0", paddingBottom:80 }}>
-
-            {tab==="home" && (
-              <div>
-                <div style={{ background:"linear-gradient(135deg,#071828,#0D2040)", padding:"20px 16px 16px", margin:"-16px -16px 16px", borderBottom:"1px solid #0D2A4A" }}>
-                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:16 }}>
-                    <div>
-                      <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF" }}>Olá, {user?.name?.split(" ")[0]} 👋</div>
-                      {vip&&<div style={{ fontSize:12, color:vip.color, marginTop:2 }}>⭐ VIP {vip.level} – {vip.label}</div>}
-                    </div>
-                    <button style={{ background:"transparent", border:"1px solid #1E3060", borderRadius:8, color:"#5070A0", fontSize:11, padding:"4px 10px", cursor:"pointer", fontWeight:700 }} onClick={()=>setState({ screen:"login", user:null })}>Sair</button>
-                  </div>
-                  <div style={{ display:"flex", gap:12 }}>
-                    <div style={{ flex:1, background:"#0D2040", borderRadius:14, padding:14, textAlign:"center" }}><div style={{ color:"#7090C0", fontSize:11, marginBottom:4 }}>Saldo principal (MZN)</div><div style={{ color:"#E8F4FF", fontWeight:900, fontSize:22 }}>{fmt(bal)}</div></div>
-                    <div style={{ flex:1, background:"#0D2040", borderRadius:14, padding:14, textAlign:"center" }}><div style={{ color:"#7090C0", fontSize:11, marginBottom:4 }}>Saldo comissão (MZN)</div><div style={{ color:"#E8F4FF", fontWeight:900, fontSize:22 }}>{fmt(com)}</div></div>
-                  </div>
-                  {vip&&<div style={{ textAlign:"center", marginTop:10, color:"#00D4FF", fontSize:12 }}>Data de activação: {today()}</div>}
-                </div>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:16 }}>
-                  {[["Ganhos de ontem",user?.weekEarned||0],["Ganhos de hoje",user?.monthEarned||0],["Ganhos deste mês",user?.monthEarned||0],["Ganhos desta semana",user?.weekEarned||0],["Receita total",user?.totalEarned||0],["Comissão tarefas",com]].map(([l,v],i)=>(
-                    <div key={i} style={{ background:"#071828", border:"1px solid #0D2A4A", borderRadius:12, padding:"10px 8px", textAlign:"center" }}><div style={{ color:"#00D4FF", fontWeight:800, fontSize:14 }}>{fmt(v)}</div><div style={{ color:"#5070A0", fontSize:9, marginTop:3, lineHeight:1.3 }}>{l}</div></div>
-                  ))}
-                </div>
-                {!vip&&<div style={{ ...S.al, cursor:"pointer" }} onClick={()=>setTab("vips")}>⚠️ Activa um VIP para começar a ganhar →</div>}
-                <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }}>
-                  {[
-                    ["👤","Informações pessoais",()=>setTab("personalinfo")],
-                    ["📊","Relatório diário",()=>setTab("wallet")],
-                    ["📈","Relatórios da equipa",()=>showToast("Em breve!")],
-                    ["📋","Registos financeiros",()=>setTab("wallet")],
-                    ["👥","Convidar amigos",()=>showToast("Código: "+user?.refCode)],
-                    ["📈","Fundo invest.",()=>setTab("fund")],
-                    ["❓","Manual de ajuda",()=>setTab("suporte")],
-                    ["📲","Baixar APP",()=>setTab("suporte")],
-                    ["🚪","Sair da conta",()=>setState({ screen:"login", user:null })],
-                  ].map(([ic,lb,ac],i)=>(
-                    <div key={i} style={{ textAlign:"center", cursor:"pointer" }} onClick={ac}>
-                      <div style={{ width:54, height:54, background:"#0D2040", border:"1px solid #1E3060", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:24, margin:"0 auto 6px" }}>{ic}</div>
-                      <div style={{ color:"#7090C0", fontSize:9, lineHeight:1.3 }}>{lb}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {tab==="videos" && (
-              <div>
-                <div style={{ background:"#071828", borderRadius:16, padding:16, marginBottom:16 }}>
-                  <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF", marginBottom:4, textAlign:"center" }}>Lista de tarefas</div>
-                {!isWeekday() && <div style={{ background:"#2d1500", border:"1px solid #FF8C00", borderRadius:10, padding:"8px 12px", marginBottom:8, color:"#FF8C00", fontSize:13, fontWeight:700, textAlign:"center" }}>🔒 Tarefas disponíveis apenas Seg–Sex</div>}
-                  <div style={{ display:"flex", gap:8 }}>
-                    <div style={{ flex:1, textAlign:"center", padding:16, background:"#0D2040", borderRadius:12 }}><div style={{ fontSize:32, fontWeight:900, color:"#E8F4FF" }}>{rem}</div><div style={{ color:"#7090C0", fontSize:12, marginTop:4 }}>Tarefas restantes</div></div>
-                    <div style={{ flex:1, textAlign:"center", padding:16, background:"#0D2040", borderRadius:12 }}><div style={{ fontSize:32, fontWeight:900, color:"#E8F4FF" }}>{done.length}</div><div style={{ color:"#7090C0", fontSize:12, marginTop:4 }}>Concluídas hoje</div></div>
-                  </div>
-                </div>
-                {!vip&&<div style={S.al}>Activa um VIP para desbloquear as tarefas!</div>}
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10 }}>
-                  {VIDEOS.slice(0,vip?.videos||VIDEOS.length).map(v=>{
-                    const d=done.includes(v.id);
-                    return (
-                      <div key={v.id} style={{ borderRadius:12, overflow:"hidden", cursor:d?"default":"pointer", opacity:d?0.5:1, position:"relative", background:"#071828" }} onClick={()=>!d&&startVideo(v)}>
-                        <img src={v.thumb} alt={v.title} style={{ width:"100%", height:110, objectFit:"cover" }} />
-                        <div style={{ position:"absolute", top:8, left:8, background:"#00D4FF", borderRadius:6, padding:"2px 8px", fontSize:10, fontWeight:800, color:"#001030" }}>T{vip?.level||"?"}</div>
-                        {!d&&<div style={{ position:"absolute", bottom:8, left:8, background:"rgba(0,0,0,0.6)", borderRadius:"50%", width:28, height:28, display:"flex", alignItems:"center", justifyContent:"center" }}><span style={{ color:"#fff", fontSize:12 }}>▶</span></div>}
-                        {d&&<div style={{ position:"absolute", top:8, right:8, background:"#2ECC71", borderRadius:"50%", width:22, height:22, display:"flex", alignItems:"center", justifyContent:"center", fontSize:12 }}>✓</div>}
-                        <div style={{ position:"absolute", bottom:8, right:8, background:"rgba(0,0,0,0.75)", borderRadius:6, padding:"2px 8px", fontSize:11, fontWeight:700, color:"#fff" }}>MZN +{Math.floor((vip?.daily||30)/(vip?.videos||5))}</div>
-                        <div style={{ padding:"6px 8px" }}><div style={{ fontSize:12, color:"#C8D8F0", fontWeight:700, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{v.title}</div></div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {tab==="vips" && (
-              <div>
-                <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF", marginBottom:16, textAlign:"center" }}>💎 Níveis VIP</div>
-                {VIP_LEVELS.map(v=>(
-                  <div key={v.level} style={{ ...S.vc, borderColor:vip?.level===v.level?v.color:"#1E3060" }}>
-                    <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                      <div style={{ ...S.vb, background:v.color, fontSize:13, padding:"5px 12px" }}>VIP {v.level}</div>
-                      <div style={{ color:v.color, fontWeight:800 }}>{v.label}</div>
-                      {vip?.level===v.level&&<div style={{ marginLeft:"auto", color:"#2ECC71", fontSize:13 }}>✅ Activo</div>}
-                    </div>
-                    <IRow label="💳 Depósito" value={fmtFull(v.price)} />
-                    <IRow label="💰 Ganho/dia" value={fmtFull(v.daily)} accent="#00D4FF" />
-                    <IRow label="🎬 Tarefas/dia" value={v.videos} />
-                    <IRow label="💵 Por tarefa" value={fmtFull(Math.floor(v.daily/v.videos))} />
-                    {vip?.level!==v.level&&(
-                      <button style={{ width:"100%", padding:12, background:v.color, border:"none", borderRadius:10, fontWeight:800, fontSize:14, cursor:"pointer", color:"#000", marginTop:12 }}
-                        onClick={()=>{
-                          const total=(user?.balance||0)+(user?.commission||0);
-                          if(total>=v.price){ const fm=Math.min(user?.balance||0,v.price),fc=v.price-fm; sync({ balance:(user?.balance||0)-fm, commission:(user?.commission||0)-fc, vip:v }); setEarn(e=>[...e,{desc:"✅ VIP "+v.level+" activado",amount:-v.price,date:today()}]); showToast("VIP "+v.level+" "+v.label+" activado! 🚀"); setTab("home"); }
-                          else { setSelVip(v); setTab("deposit"); }
-                        }}>
-                        Activar VIP {v.level} – {fmtFull(v.price)}
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {tab==="deposit" && (
-              <div>
-                <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF", marginBottom:16, textAlign:"center" }}>💳 Depósito</div>
-                {selVip&&<div style={{ ...S.vc, borderColor:selVip.color, marginBottom:16 }}><div style={{ color:selVip.color, fontWeight:800, fontSize:16, marginBottom:8 }}>VIP {selVip.level} – {selVip.label}</div><IRow label="Valor" value={fmtFull(selVip.price)} accent="#FFD700" /></div>}
-                <div style={S.ic}>
-                  <div style={{ color:"#00D4FF", fontWeight:800, fontSize:14, marginBottom:10 }}>📋 Transfere para:</div>
-                  <div style={{ background:"#0D2040", borderRadius:12, padding:16, textAlign:"center", marginBottom:12 }}>
-                    <div style={{ color:"#7090C0", fontSize:12, marginBottom:6 }}>e-Mola</div>
-                    <div style={{ color:"#E8F4FF", fontWeight:900, fontSize:26, letterSpacing:3, fontFamily:"monospace" }}>86 437 8323</div>
-                    <div style={{ color:"#00D4FF", fontSize:14, marginTop:6, fontWeight:800 }}>João Aguiar</div>
-                  </div>
-                  <div style={{ color:"#7090C0", fontSize:14, lineHeight:2 }}>1️⃣ Transfere via e-Mola<br/>2️⃣ Envia o comprovativo via WhatsApp<br/>3️⃣ Aguarda aprovação — o saldo reflecte automaticamente</div>
-                </div>
-                <a href={"https://wa.me/"+SUPPORT_NUM+"?text="+encodeURIComponent("Olá MZInvestment, fiz um depósito e quero enviar o comprovativo.")} target="_blank" rel="noopener noreferrer" style={{ display:"block", textAlign:"center", textDecoration:"none", padding:14, background:"linear-gradient(135deg,#128C7E,#25D366)", borderRadius:14, color:"#fff", fontWeight:800, fontSize:15, marginTop:8 }}>💬 Enviar Comprovativo via WhatsApp</a>
-                <button style={S.btnP} onClick={submitDep}>📤 Confirmar Pedido</button>
-              </div>
-            )}
-
-            {tab==="wallet" && (
-              <div>
-                {!wdHist ? (
-                  <>
-                    <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
-                      <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF" }}>Retirada</div>
-                      <div style={{ color:"#00D4FF", fontSize:14, cursor:"pointer", fontWeight:700 }} onClick={()=>setWdHist(true)}>Registro de retiradas</div>
-                    </div>
-                    <div style={{ background:"#0D2040", borderRadius:30, padding:4, display:"flex", marginBottom:20 }}>
-                      <div style={{ flex:1, textAlign:"center", padding:"10px", background:"#00D4FF", borderRadius:26, color:"#001030", fontWeight:800, fontSize:14 }}>Carteira de comissão</div>
-                      <div style={{ flex:1, textAlign:"center", padding:"10px", color:"#5070A0", fontSize:14, fontWeight:700 }}>Carteira principal</div>
-                    </div>
-                    <div style={{ background:"#0D2040", borderRadius:14, padding:"14px 18px", display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:20 }}>
-                      <div style={{ color:"#E8F4FF", fontSize:15, fontWeight:700 }}>e-Mola</div>
-                      <div style={{ color:"#E8F4FF", fontSize:15, fontWeight:700 }}>{user?.phone} ›</div>
-                    </div>
-                    <div style={{ textAlign:"center", marginBottom:16 }}>
-                      <div style={{ color:"#7090C0", fontSize:13 }}>Saldo disponível</div>
-                      <div style={{ color:"#00D4FF", fontSize:38, fontWeight:900 }}>{fmt(bal)} MZN</div>
-                    </div>
-                    <div style={{ ...S.wdb, borderColor:wds.ok?"#2ECC71":"#E74C3C", marginBottom:16 }}>
-                      <span style={{ color:wds.ok?"#2ECC71":"#FF6B6B", fontSize:13, fontWeight:700 }}>{wds.ok?"✅":"🔒"} {wds.msg}</span>
-                    </div>
-                    <div style={{ color:"#E8F4FF", fontSize:15, marginBottom:12, fontWeight:800 }}>Valor da retirada MZN</div>
-                    <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:10, marginBottom:24 }}>
-                      {WITHDRAW_AMOUNTS.map(amt=>(
-                        <div key={amt} style={{ background:wdAmt===amt?"#00D4FF":"#0D2040", color:wdAmt===amt?"#001030":"#E8F4FF", borderRadius:10, padding:"14px 8px", textAlign:"center", cursor:"pointer", fontWeight:800, fontSize:15, border:"1px solid "+(wdAmt===amt?"#00D4FF":"#1E3060") }} onClick={()=>setWdAmt(amt)}>{fmt(amt)}</div>
-                      ))}
-                    </div>
-                    <button style={{ width:"100%", padding:"16px", background:"linear-gradient(135deg,#0095B0,#00D4FF)", border:"none", borderRadius:30, color:"#fff", fontWeight:800, fontSize:17, cursor:"pointer", marginBottom:16 }} onClick={submitWd}>🐇 Solicitar Retirada</button>
-                    <div style={{ background:"#071828", border:"1px solid #1E3060", borderRadius:12, padding:12, marginTop:4 }}>
-                      <div style={{ color:"#7090C0", fontSize:13, lineHeight:1.9 }}>
-                        📌 <strong style={{color:"#C8D8F0"}}>Regras de levantamento:</strong><br/>
-                        • Apenas <strong style={{color:"#FFD700"}}>1 levantamento por dia</strong><br/>
-                        • Segunda a Sexta · 10:00–18:00 (hora MZ)<br/>
-                        • Mínimo: {fmtFull(MIN_WITHDRAW)} · Máximo: 10.000 MT
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:16 }}><span style={{ cursor:"pointer", color:"#00D4FF", fontSize:22 }} onClick={()=>setWdHist(false)}>‹</span><div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF" }}>Registro de retiradas</div></div>
-                    {earn.filter(e=>e.amount<0).length===0?<div style={{ ...S.ic, textAlign:"center", color:"#5070A0" }}>Sem retiradas ainda</div>:earn.filter(e=>e.amount<0).slice().reverse().map((e,i)=>(
-                      <div key={i} style={S.tx}><div><div style={{ fontSize:14, color:"#A0B8D0", fontWeight:700 }}>{e.desc}</div><div style={{ fontSize:12, color:"#2A4060" }}>{e.date}</div></div><div style={{ color:"#FF6B6B", fontWeight:800 }}>{fmtFull(Math.abs(e.amount))}</div></div>
-                    ))}
-                  </>
-                )}
-              </div>
-            )}
-
-            {tab==="fund" && (
-              <div>
-                <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF", marginBottom:16, textAlign:"center" }}>📈 Fundo de Investimento</div>
-                <div style={S.st}>
-                  {[["browse","Planos"],["invest","Investir"],["myinvest","Os meus"]].map(([id,lbl])=>(
-                    <div key={id} style={{ ...S.stb, borderBottom:ftab===id?"2px solid #00D4FF":"2px solid transparent", color:ftab===id?"#00D4FF":"#5070A0" }} onClick={()=>setFtab(id)}>{lbl}</div>
-                  ))}
-                </div>
-                {ftab==="browse" && (
-                  <>
-                    {(user?.referrals||0)<5 ? (
-                      <div style={{ background:"linear-gradient(135deg,#1a0a00,#2d1500)", border:"2px solid #FF8C00", borderRadius:16, padding:20, textAlign:"center" }}>
-                        <div style={{ fontSize:40, marginBottom:8 }}>🔒</div>
-                        <div style={{ color:"#FF8C00", fontWeight:800, fontSize:17, marginBottom:8 }}>Acesso Restrito</div>
-                        <div style={{ color:"#C8A070", fontSize:14, lineHeight:1.8, marginBottom:12 }}>Para aceder ao Fundo precisas de convidar no mínimo <strong style={{ color:"#FFD700" }}>5 pessoas</strong> que activem um VIP.</div>
-                        <div style={{ background:"#0D2040", borderRadius:12, padding:"12px 16px", marginBottom:12 }}>
-                          <div style={{ color:"#7090C0", fontSize:13 }}>Os teus convites com VIP activo</div>
-                          <div style={{ color:"#00D4FF", fontSize:30, fontWeight:900 }}>{user?.referrals||0} / 5</div>
-                          <div style={{ background:"#1a2a40", borderRadius:10, height:8, marginTop:8, overflow:"hidden" }}>
-                            <div style={{ height:"100%", background:"linear-gradient(90deg,#004080,#00D4FF)", width:Math.min(((user?.referrals||0)/5)*100,100)+"%" }} />
-                          </div>
-                        </div>
-                        <div style={{ color:"#FF8C00", fontSize:13, marginBottom:12 }}>Quando atingires 5 indicações com VIP activo, o acesso é desbloqueado automaticamente! 🚀</div>
-                        <button style={{ ...S.btnP, background:"linear-gradient(135deg,#1a6b3a,#25D366)" }} onClick={()=>showToast("Código: "+(user?.refCode||""))}>👥 Ver o meu código de convite</button>
-                      </div>
-                    ) : (
-                      <>
-                        <div style={{ background:"#071828", border:"1px solid #2ECC7155", borderRadius:12, padding:"10px 14px", marginBottom:12 }}>
-                          <div style={{ color:"#2ECC71", fontSize:14, fontWeight:800 }}>✅ Fundo desbloqueado — tens {user?.referrals||0} indicações com VIP activo!</div>
-                        </div>
-                        {pools.map(p=>(
-                          <div key={p.id} style={S.fc}>
-                            <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:10 }}>
-                              <div style={{ fontSize:32 }}>{p.icon}</div>
-                              <div><div style={{ fontWeight:800, color:"#E8F4FF", fontSize:15 }}>{p.label}</div><div style={{ color:"#3A6090", fontSize:13 }}>{p.desc}</div></div>
-                              <div style={{ marginLeft:"auto", color:"#00D4FF", fontWeight:900, fontSize:22 }}>+{p.rate}%</div>
-                            </div>
-                            <div style={S.pt}><div style={{ ...S.pf, width:p.current+"%" }}/></div>
-                            <div style={{ display:"flex", justifyContent:"space-between", margin:"4px 0 10px" }}>
-                              <span style={{ color:"#7090C0", fontSize:12 }}>{p.current}% · {p.investors} invest.</span>
-                              <span style={{ color:p.current>=80?"#E74C3C":"#2ECC71", fontSize:12, fontWeight:800 }}>{p.current>=100?"🔒 Cheio":p.current>=80?"⚡ Quase":"🟢 Disponível"}</span>
-                            </div>
-                            <button style={{ ...S.btnP, marginTop:0, opacity:p.current>=100?0.4:1 }} disabled={p.current>=100} onClick={()=>{ setFplan(p); setFtab("invest"); }}>{p.current>=100?"Fundo Cheio":"Investir →"}</button>
-                          </div>
-                        ))}
-                      </>
-                    )}
-                  </>
-                )}
-                {ftab==="invest" && <div>
-                  {!fplan?<div style={S.al}>Escolhe um plano primeiro.</div>:<>
-                    <div style={S.fc}><div style={{ display:"flex", alignItems:"center", gap:12 }}><div style={{ fontSize:32 }}>{fplan.icon}</div><div><div style={{ fontWeight:800, color:"#E8F4FF", fontSize:15 }}>{fplan.label} · +{fplan.rate}%</div><div style={{ color:"#3A6090", fontSize:13 }}>{fplan.desc}</div></div></div></div>
-                    <div style={S.fw}><div style={S.fl}>💵 Valor (mín. {fmtFull(MIN_FUND)})</div><input style={S.input} type="number" placeholder="Ex: 1000" value={famt} onChange={e=>setFamt(e.target.value)} /></div>
-                    {famt&&parseInt(famt)>=MIN_FUND&&<div style={{ ...S.ic, marginBottom:12 }}><IRow label="Capital" value={fmtFull(parseInt(famt))} /><IRow label={"Retorno "+fplan.rate+"%"} value={fmtFull(Math.round(parseInt(famt)*fplan.rate/100))} accent="#2ECC71" /><IRow label="Total" value={fmtFull(parseInt(famt)+Math.round(parseInt(famt)*fplan.rate/100))} accent="#00D4FF" /><IRow label="Prazo" value={fplan.days+" dias"} /></div>}
-                    <div style={{ color:"#5070A0", fontSize:13, marginBottom:12, fontWeight:700 }}>Saldo: <strong style={{ color:"#fff" }}>{fmtFull(bal)}</strong> · Comissão: <strong style={{ color:"#fff" }}>{fmtFull(com)}</strong></div>
-                    <button style={S.btnP} onClick={invest}>Confirmar Investimento 📈</button>
-                  </>}
-                </div>}
-                {ftab==="myinvest" && <div>
-                  {myInv.length===0?<div style={{ color:"#4A6090", textAlign:"center", padding:32, fontSize:15 }}>Sem investimentos activos</div>:myInv.map((inv,i)=>(
-                    <div key={i} style={S.fc}><div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:10 }}><div style={{ fontSize:32 }}>{inv.plan.icon}</div><div><div style={{ fontWeight:800, color:"#E8F4FF", fontSize:15 }}>{inv.plan.label} · +{inv.plan.rate}%</div><div style={{ color:"#3A6090", fontSize:13 }}>{inv.date}</div></div><div style={{ marginLeft:"auto", color:"#2ECC71", fontSize:18 }}>✅</div></div>
-                    <IRow label="Capital" value={fmtFull(inv.amount)} /><IRow label="Lucro" value={fmtFull(inv.profit)} accent="#2ECC71" /><IRow label="Total" value={fmtFull(inv.total)} accent="#00D4FF" /><IRow label="Vence" value={inv.maturity} /></div>
-                  ))}
-                </div>}
-              </div>
-            )}
-
-            {tab==="profile" && (
-              <div>
-                <div style={{ background:"linear-gradient(135deg,#071828,#0D2040)", margin:"-16px -16px 16px", padding:"20px 16px 24px" }}>
-                  <div style={{ display:"flex", justifyContent:"space-between", marginBottom:16 }}>
-                    <div style={{ fontSize:22 }}>👤</div>
-                    <div style={{ color:"#00D4FF", fontSize:14, cursor:"pointer", fontWeight:700 }} onClick={()=>setTab("wallet")}>💳 Minha carteira</div>
-                  </div>
-                  <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:16 }}>
-                    <div style={{ width:52, height:52, background:"#1E3060", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:24 }}>👤</div>
-                    <div>
-                      <div style={{ color:"#E8F4FF", fontWeight:800, fontSize:15 }}>{user?.phone}</div>
-                      {vip&&<div style={{ background:vip.color, borderRadius:6, padding:"2px 10px", fontSize:12, fontWeight:800, color:"#000", display:"inline-block", marginTop:4 }}>T{vip.level}</div>}
-                    </div>
-                  </div>
-                  <div style={{ display:"flex", gap:12 }}>
-                    <div style={{ flex:1, background:"#0D2040", borderRadius:12, padding:12, textAlign:"center" }}><div style={{ color:"#E8F4FF", fontWeight:900, fontSize:18 }}>{fmt(bal)}</div><div style={{ color:"#7090C0", fontSize:11 }}>Saldo principal</div></div>
-                    <div style={{ flex:1, background:"#0D2040", borderRadius:12, padding:12, textAlign:"center" }}><div style={{ color:"#E8F4FF", fontWeight:900, fontSize:18 }}>{fmt(com)}</div><div style={{ color:"#7090C0", fontSize:11 }}>Saldo comissão</div></div>
-                  </div>
-                  {vip&&<div style={{ textAlign:"center", color:"#00D4FF", fontSize:12, marginTop:10 }}>Activação: {today()} ~ {new Date(new Date().setFullYear(new Date().getFullYear()+1)).toLocaleDateString("pt-MZ")}</div>}
-                </div>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:8, marginBottom:16 }}>
-                  {[["Ganhos de ontem",user?.weekEarned||0],["Ganhos de hoje",user?.monthEarned||0],["Ganhos deste mês",user?.monthEarned||0],["Ganhos desta sem.",user?.weekEarned||0],["Receita total",user?.totalEarned||0],["Comissão",com],["Rebates",Math.floor((user?.referrals||0)*50)]].map(([l,v],i)=>(
-                    <div key={i} style={{ background:"#071828", border:"1px solid #0D2A4A", borderRadius:10, padding:"10px 8px", textAlign:"center" }}><div style={{ color:"#E8F4FF", fontWeight:800, fontSize:14 }}>{fmt(v)}</div><div style={{ color:"#5070A0", fontSize:9, marginTop:3, lineHeight:1.3 }}>{l}</div></div>
-                  ))}
-                </div>
-                <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }}>
-                  {[["👤","Inf. pessoais",()=>setTab("personalinfo")],["📊","Rel. diário",()=>setTab("wallet")],["📈","Rel. equipa",()=>showToast("Em breve!")],["📋","Reg. financeiros",()=>setTab("wallet")],["👥","Convidar amigos",()=>showToast("Código: "+(user?.refCode||""))],["📈","Fundo invest.",()=>setTab("fund")],["❓","Ajuda",()=>setTab("suporte")],["📲","Baixar APP",()=>setTab("suporte")],["🚪","Sair",()=>setState({ screen:"login", user:null })]].map(([ic,lb,ac],i)=>(
-                    <div key={i} style={{ textAlign:"center", cursor:"pointer" }} onClick={ac}><div style={{ width:52, height:52, background:"#0D2040", border:"1px solid #1E3060", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:22, margin:"0 auto 6px" }}>{ic}</div><div style={{ color:"#7090C0", fontSize:9, lineHeight:1.3 }}>{lb}</div></div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {tab==="personalinfo" && (
-              <div>
-                <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:20 }}><span style={{ color:"#00D4FF", fontSize:24, cursor:"pointer" }} onClick={()=>setTab("profile")}>‹</span><div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF" }}>Informações Pessoais</div></div>
-                <div style={S.ic}>
-                  <div style={{ textAlign:"center", marginBottom:20 }}>
-                    <div style={{ width:72, height:72, background:"linear-gradient(135deg,#0D2040,#1E3060)", borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:36, margin:"0 auto 12px", border:"2px solid #00D4FF44" }}>👤</div>
-                    {vip&&<div style={{ ...S.vb, background:vip.color, display:"inline-block", padding:"4px 14px", fontSize:13 }}>VIP {vip.level} – {vip.label}</div>}
-                  </div>
-                  <IRow label="👤 Nome" value={user?.name||"—"} />
-                  <IRow label="📱 Número e-Mola" value={user?.phone?"+258 "+user.phone:"—"} />
-                  <IRow label="📅 Conta activada em" value={user?.activatedAt||today()} />
-                  <IRow label="💎 VIP actual" value={vip?"VIP "+vip.level+" – "+vip.label:"Sem VIP"} accent={vip?.color} />
-                  <IRow label="👥 Indicações com VIP" value={user?.referrals||0} />
-                  <IRow label="🔗 Código de convite" value={user?.refCode||"—"} accent="#00D4FF" />
-                </div>
-                <div style={S.ic}>
-                  <div style={{ color:"#00D4FF", fontWeight:800, fontSize:15, marginBottom:10 }}>💰 Resumo de Saldos</div>
-                  <IRow label="Saldo principal" value={fmtFull(bal)} accent="#E8F4FF" />
-                  <IRow label="Saldo de comissão" value={fmtFull(com)} accent="#00D4FF" />
-                  <IRow label="Total disponível" value={fmtFull(bal+com)} accent="#2ECC71" />
-                </div>
-              </div>
-            )}
-
-            {tab==="suporte" && (
-              <div>
-                <div style={{ fontSize:17, fontWeight:800, color:"#E8F4FF", marginBottom:16, textAlign:"center" }}>💬 Suporte</div>
-                <div style={{ background:"#071828", border:"1px solid #00D4FF44", borderRadius:18, padding:20, marginBottom:16, textAlign:"center" }}>
-                  <div style={{ fontSize:48, marginBottom:8 }}>📲</div>
-                  <div style={{ fontWeight:800, color:"#E8F4FF", fontSize:16, marginBottom:4 }}>Baixar a App MZInvestment</div>
-                  <div style={{ display:"flex", gap:10, margin:"12px 0" }}>
-                    <a href="#" onClick={e=>{e.preventDefault();alert("Em breve na Google Play! 🚀");}} style={{ flex:1, display:"block", textDecoration:"none", padding:"12px 8px", background:"#0D2040", border:"1px solid #00D4FF55", borderRadius:12, color:"#fff", fontWeight:800, fontSize:14, textAlign:"center" }}>🤖 Android</a>
-                    <a href="#" onClick={e=>{e.preventDefault();alert("Em breve na App Store! 🚀");}} style={{ flex:1, display:"block", textDecoration:"none", padding:"12px 8px", background:"#0D2040", border:"1px solid #00D4FF55", borderRadius:12, color:"#fff", fontWeight:800, fontSize:14, textAlign:"center" }}>🍎 iPhone</a>
-                  </div>
-                  <a href="#" onClick={e=>{e.preventDefault();alert("APK em preparação...");}} style={{ display:"inline-block", textDecoration:"none", padding:"10px 24px", background:"linear-gradient(135deg,#0050B0,#00D4FF)", borderRadius:12, color:"#fff", fontWeight:800, fontSize:14 }}>⬇️ Baixar APK</a>
-                </div>
-                <div style={S.ic}>
-                  <div style={{ background:"#0D2040", borderRadius:10, padding:"14px", textAlign:"center", marginBottom:12 }}>
-                    <div style={{ color:"#E8F4FF", fontWeight:900, fontSize:22, letterSpacing:3, fontFamily:"monospace" }}>86 437 8323</div>
-                    <div style={{ color:"#7090C0", fontSize:13, marginTop:4 }}>João Aguiar · Seg–Sex · 08:00–20:00</div>
-                  </div>
-                  <a href={"https://wa.me/"+SUPPORT_NUM+"?text="+encodeURIComponent("Olá MZInvestment, preciso de ajuda.")} target="_blank" rel="noopener noreferrer" style={{ display:"block", textAlign:"center", textDecoration:"none", padding:14, background:"linear-gradient(135deg,#128C7E,#25D366)", borderRadius:14, color:"#fff", fontWeight:800, fontSize:15 }}>💬 Falar no WhatsApp</a>
-                </div>
-              </div>
-            )}
-
-          </div>
-          {toast && <Toast t={toast} />}
-        </div>
-      );
-    }
-
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
-  </script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(() => {});
-      });
-    }
-  </script>
+  },1000);
+  },2000); // 2 second delay for video to load
+}
+function closePlayer(){if(cdTimer){clearInterval(cdTimer);cdTimer=null;}document.getElementById("player").classList.remove("on");document.getElementById("pl-iframe").src="";}
+function renderWd(){document.getElementById("wd-amts").innerHTML=WD_AMTS.map(a=>`<div class="wda${wdAmt===a?" sel":""}" onclick="selWd(${a})">${fmt(a)}</div>`).join("");}
+function selWd(a){wdAmt=a;renderWd();}
+async function submitWd(){
+  if(!wdAmt){toast("Escolhe um valor","e");return;}const ws=wdStat();if(!ws.ok){toast(ws.msg,"e");return;}if(wdAmt>U.balance){toast("Saldo insuficiente","e");return;}
+  const lk=localStorage.getItem("mzlw-"+U.phone);if(lk===tkey()){toast("Só 1 levantamento por dia!","e");return;}
+  const net=Math.floor(wdAmt*0.9);
+  showConfirm("Confirmas o levantamento de "+ff(wdAmt)+" via e-Mola?\n(Taxa 10% · Recebes "+ff(net)+")",async()=>{
+    await syncU({balance:U.balance-wdAmt});await DB.txCreate({user_id:U.phone,user_name:U.name,phone:U.phone,amount:wdAmt,type:"withdrawal",wallet:"e-Mola",status:"pending"});
+    earnings.push({desc:"⏳ Levantamento solicitado",a:-wdAmt,date:today()});localStorage.setItem("mzlw-"+U.phone,tkey());
+    window.open("https://wa.me/"+SUPPORT+"?text="+encodeURIComponent("💸 PEDIDO DE LEVANTAMENTO\n👤 "+U.name+"\n📱 "+U.phone+"\n💰 "+wdAmt+" MT (receberá "+net+" MT após taxa 10%)\n🏦 e-Mola\n🕐 "+now2()),"_blank");
+    toast("Pedido enviado! ✅");wdAmt=null;renderWd();
+  });
+}
+function showWdHist(){const hist=earnings.filter(e=>e.a<0);document.getElementById("wd-hist").innerHTML=hist.length===0?`<div class="empty">Sem retiradas ainda</div>`:hist.slice().reverse().map(e=>`<div class="tx-row"><div><div style="font-size:13px;color:#C8D8F0">${e.desc}</div><div style="font-size:11px;color:#3A5070">${e.date}</div></div><div style="color:#FF6B6B;font-weight:900">${ff(Math.abs(e.a))}</div></div>`).join("");goTab("t-wdhist","n-none");}
+async function submitDep(){if(!depVip)return;await DB.txCreate({user_id:U.phone,user_name:U.name,phone:U.phone,amount:depVip.p,type:"deposit",vip_level:depVip.l,wallet:"e-Mola",status:"pending"});window.open("https://wa.me/"+SUPPORT+"?text="+encodeURIComponent("💳 NOVO DEPÓSITO\n👤 "+U.name+"\n📱 "+U.phone+"\n💰 "+depVip.p+" MT\n💎 VIP "+depVip.l+"\n🕐 "+now2()),"_blank");toast("Pedido enviado! ✅");depVip=null;goTab("t-home","n-home");}
+function renderFund(){
+  const ul=(U.referrals||0)>=5;let html="";
+  if(!ul){const pct=Math.min(((U.referrals||0)/5)*100,100);html=`<div class="flocked"><div style="font-size:36px;margin-bottom:8px">🔒</div><div style="color:#FF8C00;font-size:17px;font-weight:900;margin-bottom:8px">Acesso Restrito</div><div style="color:#C8A070;font-size:14px;line-height:1.8;margin-bottom:12px">Precisas de convidar <strong style="color:#FFD700">5 pessoas</strong> que activem um VIP.</div><div style="background:#0D2040;border-radius:12px;padding:12px;margin-bottom:12px;text-align:center"><div style="color:#00D4FF;font-size:26px;font-weight:900">${U.referrals||0} / 5</div><div style="background:#1a2a40;border-radius:10px;height:8px;overflow:hidden;margin-top:6px"><div style="height:100%;background:linear-gradient(90deg,#004080,#00D4FF);border-radius:10px;width:${pct}%"></div></div></div><div style="color:#FF8C00;font-size:13px;margin-bottom:12px">Ao atingires 5, acesso automático! 🚀</div><button style="width:100%;padding:13px;background:linear-gradient(135deg,#128C7E,#25D366);border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:900;cursor:pointer" onclick="goTab('t-invite','n-none')">👥 Convidar amigos</button></div>`;}
+  else{html=`<div class="card" style="border-color:#2ECC7155"><div style="color:#2ECC71;font-size:14px;font-weight:900">✅ Fundo desbloqueado — ${U.referrals} indicações com VIP!</div></div>`+FPOOLS.map(p=>`<div class="fcard"><div class="fhd"><div style="font-size:30px">${p.icon}</div><div><div style="font-size:15px;font-weight:900">${p.label}</div><div style="font-size:13px;color:#3A6090">${p.desc}</div></div><div class="frate">+${p.rate}%</div></div><div class="ptrack"><div class="pfill" style="width:${p.cur}%"></div></div><div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:12px"><span style="color:#7090C0">${p.cur}% · ${p.inv} invest.</span><span style="color:${p.cur>=100?"#E74C3C":p.cur>=80?"#FFD700":"#2ECC71"};font-weight:900">${p.cur>=100?"🔒 Cheio":p.cur>=80?"⚡ Quase":"🟢 Disponível"}</span></div><div style="display:flex;gap:8px;margin-bottom:12px"><div style="flex:1;background:#0D2040;border-radius:10px;padding:7px;text-align:center"><div style="font-size:13px;font-weight:900">${p.days}d</div><div style="color:#5070A0;font-size:10px">Prazo</div></div><div style="flex:1;background:#0D2040;border-radius:10px;padding:7px;text-align:center"><div style="font-size:13px;font-weight:900;color:#00D4FF">+${p.rate}%</div><div style="color:#5070A0;font-size:10px">Retorno</div></div><div style="flex:1;background:#0D2040;border-radius:10px;padding:7px;text-align:center"><div style="font-size:12px;font-weight:900">${fmt(MIN_FUND)}</div><div style="color:#5070A0;font-size:10px">Mínimo</div></div></div><button class="btn-p" style="margin-top:0;opacity:${p.cur>=100?0.4:1}" ${p.cur>=100?"disabled":""} onclick="selFund('${p.id}')">${p.cur>=100?"Fundo Cheio":"Investir →"}</button></div>`).join("");}
+  document.getElementById("f-browse").innerHTML=html;renderMyInv();
+}
+function selFund(id){
+  fundPlan=FPOOLS.find(p=>p.id===id);const p=fundPlan;
+  document.getElementById("f-invest").innerHTML=`<div class="fcard"><div class="fhd"><div style="font-size:30px">${p.icon}</div><div><div style="font-size:15px;font-weight:900">${p.label} · +${p.rate}%</div><div style="font-size:13px;color:#3A6090">${p.desc}</div></div></div></div><div class="fld"><label>💵 Valor (mín. ${ff(MIN_FUND)})</label><input type="number" id="fa" placeholder="Ex: 1000" oninput="fundPv()"/></div><div id="f-pv" style="display:none" class="card"></div><div style="color:#5070A0;font-size:14px;margin-bottom:12px">Saldo disponível: <strong style="color:#fff">${ff(U.balance)}</strong></div><button class="btn-p" onclick="doInvest()">Confirmar Investimento 📈</button>`;
+  switchFT("invest");
+}
+function fundPv(){const a=parseInt(document.getElementById("fa")?.value||0),p=fundPlan,pv=document.getElementById("f-pv");if(!pv||!p)return;if(a>=MIN_FUND){const pr=Math.round(a*p.rate/100);pv.style.display="block";pv.innerHTML=`<div class="irow"><span class="ilbl">Capital</span><span class="ival">${ff(a)}</span></div><div class="irow"><span class="ilbl">Retorno ${p.rate}%</span><span class="ival" style="color:#2ECC71">${ff(pr)}</span></div><div class="irow" style="border:none"><span class="ilbl">Total</span><span class="ival" style="color:#00D4FF">${ff(a+pr)}</span></div>`;}else pv.style.display="none";}
+async function doInvest(){const a=parseInt(document.getElementById("fa")?.value||0);if(!fundPlan){toast("Escolhe um plano","e");return;}if(!a||a<MIN_FUND){toast("Mínimo: "+ff(MIN_FUND),"e");return;}if(a>U.balance){toast("Saldo insuficiente","e");return;}if((U.referrals||0)<5){toast("Precisas de 5 indicações!","e");return;}const p=fundPlan,pr=Math.round(a*p.rate/100),mat=new Date();mat.setDate(mat.getDate()+p.days);await syncU({balance:U.balance-a});myInv.push({plan:p,amount:a,profit:pr,total:a+pr,date:today(),maturity:mat.toLocaleDateString("pt-MZ")});earnings.push({desc:"📈 Fundo "+p.label,a:-a,date:today()});toast("Investimento confirmado! 📈");fundPlan=null;renderMyInv();switchFT("mine");}
+function renderMyInv(){document.getElementById("f-mine").innerHTML=myInv.length===0?`<div class="empty">Sem investimentos activos</div>`:myInv.map(iv=>`<div class="fcard"><div class="fhd"><div style="font-size:30px">${iv.plan.icon}</div><div><div style="font-size:15px;font-weight:900">${iv.plan.label} · +${iv.plan.rate}%</div><div style="font-size:13px;color:#3A6090">${iv.date}</div></div><div style="color:#2ECC71;font-size:18px">✅</div></div><div class="irow"><span class="ilbl">Capital</span><span class="ival">${ff(iv.amount)}</span></div><div class="irow"><span class="ilbl">Lucro</span><span class="ival" style="color:#2ECC71">${ff(iv.profit)}</span></div><div class="irow" style="border:none"><span class="ilbl">Vence</span><span class="ival">${iv.maturity}</span></div></div>`).join("");}
+function switchFT(tab){["browse","invest","mine"].forEach(t=>{document.getElementById("ft-"+t)?.classList.toggle("on",t===tab);document.getElementById("f-"+t).style.display=t===tab?"block":"none";});}
+function renderNotifs(){const ns=U?.notifications||[];document.getElementById("notif-list").innerHTML=ns.length===0?`<div class="empty">Sem notificações</div>`:ns.slice().reverse().map(n=>`<div style="border-radius:14px;padding:14px;margin-bottom:10px;background:${n.read?"#071828":"#071830"};border:1px solid ${n.read?"#0D2A4A":"#00D4FF44"}">${!n.read?`<div style="width:8px;height:8px;background:#00D4FF;border-radius:50%;margin-bottom:6px"></div>`:""}<div style="font-size:14px;line-height:1.6">${n.msg}</div><div style="color:#3A5070;font-size:11px;margin-top:4px">${n.date} ${n.time}</div></div>`).join("");}
+async function markRead(){const ns=(U.notifications||[]).map(n=>({...n,read:true}));await syncU({notifications:ns});renderNotifs();}
+function renderTeam(){const c=U.referrals||0;document.getElementById("team-lbl").textContent=c+" / 5 membros com VIP activo";document.getElementById("team-prog").style.width=Math.min((c/5)*100,100)+"%";document.getElementById("team-msg").innerHTML=c>=5?`<div style="color:#2ECC71;font-weight:900;text-align:center;padding:8px">✅ Fundo desbloqueado!</div>`:`<div style="color:#FF8C00;font-size:14px;text-align:center">Faltam ${5-c} membros para desbloquear o Fundo</div>`;const ms=U.teamMembers||[];document.getElementById("team-list").innerHTML=ms.length===0?`<div class="card" style="text-align:center;padding:20px;color:#5070A0">Ainda não tens membros.<br>Partilha o teu código!</div>`:ms.map(m=>`<div class="card"><div style="display:flex;align-items:center;gap:12px"><div style="width:38px;height:38px;background:#1E3060;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px">👤</div><div><div style="font-weight:900">${m.name}</div><div style="color:#7090C0;font-size:13px">VIP ${m.vip} · ${m.joined}</div></div><div style="margin-left:auto;color:#2ECC71;font-size:13px;font-weight:900">✅ Activo</div></div></div>`).join("");}
+function renderInvite(){
+  const code=U.refCode||"—";
+  document.getElementById("inv-code").textContent=code;
+  document.getElementById("inv-prog-txt").textContent=(U.referrals||0)+" / 5 indicações com VIP activo";
+  document.getElementById("inv-prog").style.width=Math.min(((U.referrals||0)/5)*100,100)+"%";
+  const msg="Olá! 👋\n\nEstou a ganhar dinheiro na MZInvestment assistindo vídeos musicais todos os dias!\n\n💰 Ganhos diários garantidos!\n\n📲 *Como entrar:*\n1. Abre este link: "+BASE_URL+"\n2. Clica em *Regista-te aqui*\n3. No campo de convite insere o meu código:\n\n🎁 *"+code+"*\n\nJunta-te agora! 🚀";
+  document.getElementById("inv-wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+}
+function copyCode(){
+  const code=U?.refCode||"";
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(code)
+      .then(()=>toast("✅ Código "+code+" copiado!"))
+      .catch(()=>toast("O teu código: "+code));
+  } else {
+    toast("O teu código: "+code);
+  }
+}
+async function renderRanking(){const users=await DB.allUsers();const sorted=users.sort((a,b)=>(parseFloat(b.total_earned)||0)-(parseFloat(a.total_earned)||0)).slice(0,10);const medals=["🥇","🥈","🥉"];document.getElementById("ranking-list").innerHTML=sorted.map((u,i)=>`<div class="rank-card ${u.phone===U.phone?"me":""}"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:22px;min-width:30px;text-align:center">${medals[i]||"#"+(i+1)}</div><div style="width:34px;height:34px;background:#1E3060;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px">👤</div><div style="flex:1"><div style="font-weight:900;color:${u.phone===U.phone?"#00D4FF":"#E8F4FF"}">${u.name}${u.phone===U.phone?" (Tu)":""}</div><div style="color:#7090C0;font-size:12px">${u.vip_level?"VIP "+u.vip_level:"Sem VIP"}</div></div><div style="color:#2ECC71;font-size:14px;font-weight:900">${ff(parseFloat(u.total_earned)||0)}</div></div></div>`).join("");}
+async function changePin(){const o=document.getElementById("pin-old").value,n=document.getElementById("pin-new").value,n2=document.getElementById("pin-new2").value;if(o!==U.pin){toast("PIN actual incorrecto","e");return;}if(n.length<4){toast("Novo PIN deve ter 4 dígitos","e");return;}if(n!==n2){toast("PINs não coincidem","e");return;}await syncU({pin:n});document.getElementById("pin-old").value="";document.getElementById("pin-new").value="";document.getElementById("pin-new2").value="";toast("PIN alterado! ✅");}
+function handlePhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async ev=>{await syncU({photo:ev.target.result});document.getElementById("av-img").src=ev.target.result;document.getElementById("av-img").style.display="block";document.getElementById("av-icon").style.display="none";};r.readAsDataURL(f);}
+let admUsers=[],admTxs=[];
+async function loadAdmin(){admUsers=await DB.allUsers();admTxs=await DB.txAll();const pend=admTxs.filter(t=>t.status==="pending").length;const b=document.getElementById("adm-badge");b.textContent=pend;b.style.display=pend>0?"flex":"none";admTab("dashboard");}
+function admTab(tab){document.querySelectorAll(".atab").forEach((el,i)=>el.classList.toggle("on",["dashboard","deposits","withdrawals","credit","users"][i]===tab));["dashboard","deposits","withdrawals","credit","users"].forEach(t=>document.getElementById("adm-"+t).style.display=t===tab?"block":"none");if(tab==="dashboard")renderAdmDash();else if(tab==="deposits")renderAdmDeps();else if(tab==="withdrawals")renderAdmWds();else if(tab==="credit")renderAdmCredit();else if(tab==="users")renderAdmUsers();}
+function renderAdmDash(){
+  const deps=admTxs.filter(t=>t.type==="deposit"),wds=admTxs.filter(t=>t.type==="withdrawal");
+  const pdeps=deps.filter(t=>t.status==="pending"),pwds=wds.filter(t=>t.status==="pending");
+  const tdep=deps.filter(t=>t.status==="approved").reduce((s,t)=>s+parseFloat(t.amount),0);
+  document.getElementById("adm-dashboard").innerHTML=`
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <div class="stcard"><div class="stv" style="color:#C8A0FF">${admUsers.length}</div><div class="stl">Utilizadores</div></div>
+      <div class="stcard"><div class="stv" style="color:${(pdeps.length+pwds.length)>0?"#E74C3C":"#C8A0FF"}">${pdeps.length+pwds.length}</div><div class="stl">Pendentes</div></div>
+      <div class="stcard"><div class="stv" style="color:#2ECC71;font-size:12px">${fmt(tdep)}</div><div class="stl">Total dep.</div></div>
+    </div>
+    ${pdeps.length>0?`<div class="pcard pending"><div style="color:#FFD700;font-weight:900;margin-bottom:10px">⚡ ${pdeps.length} Depósito(s) pendente(s)</div>${pdeps.map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #0D2040"><div><div style="font-weight:900;font-size:14px">${d.user_name||"—"}</div><div style="color:#7090C0;font-size:12px">e-Mola · ${ff(d.amount)} · VIP ${d.vip_level}</div></div><div style="display:flex;gap:6px"><button class="btn-app" onclick="approveDep('${d.id}','${d.phone}',${d.amount},${d.vip_level},'${d.user_name||""}')">✅</button><button class="btn-rej" onclick="rejectTx('${d.id}','${d.phone}','deposit','${d.user_name||""}',${d.amount})">❌</button></div></div>`).join("")}</div>`:""}
+    ${pwds.length>0?`<div class="pcard pending" style="border-color:#00D4FF44"><div style="color:#00D4FF;font-weight:900;margin-bottom:10px">⚡ ${pwds.length} Levantamento(s) pendente(s)</div>${pwds.map(w=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #0D2040"><div><div style="font-weight:900;font-size:14px">${w.user_name||"—"}</div><div style="color:#7090C0;font-size:12px">e-Mola · ${ff(w.amount)}</div></div><div style="display:flex;gap:6px"><button class="btn-app" onclick="approveWd('${w.id}','${w.phone}',${w.amount},'${w.user_name||""}')">✅</button><button class="btn-rej" onclick="rejectTx('${w.id}','${w.phone}','withdrawal','${w.user_name||""}',${w.amount})">❌</button></div></div>`).join("")}</div>`:""}
+    ${(pdeps.length+pwds.length)===0?`<div class="card" style="text-align:center;padding:24px"><div style="font-size:34px">✅</div><div style="color:#5070A0;margin-top:8px">Sem pedidos pendentes</div></div>`:""}
+    <div class="card"><div class="ctit">Últimas transacções</div>${admTxs.slice(0,10).map(t=>`<div class="tx-row"><div><div style="font-size:13px;color:#C8D8F0">${t.user_name||"—"} · ${t.type==="deposit"?"Dep.":t.type==="withdrawal"?"Lev.":"Crédito"}</div><div style="font-size:11px;color:#3A5070">${(t.created_at||"").slice(0,10)}</div></div><div style="color:${t.type==="withdrawal"?"#FF6B6B":"#2ECC71"};font-weight:900">${t.type==="withdrawal"?"-":"+"}{AMTFIX}</div></div>`.replace("{AMTFIX}",ff(parseFloat(t.amount)||0))).join("")||`<div style="color:#5070A0">Nenhuma ainda</div>`}</div>
+  `;
+}
+function renderAdmDeps(){const deps=admTxs.filter(t=>t.type==="deposit");document.getElementById("adm-deposits").innerHTML=deps.length===0?`<div class="empty">Sem depósitos</div>`:deps.map(d=>`<div class="pcard ${d.status}"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><div style="font-weight:900;font-size:15px">${d.user_name||"—"}</div><span style="font-size:11px;font-weight:700;color:${d.status==="pending"?"#FFD700":d.status==="approved"?"#2ECC71":"#E74C3C"}">${d.status==="pending"?"⏳ Pendente":d.status==="approved"?"✅ Aprovado":"❌ Rejeitado"}</span></div><div class="irow"><span class="ilbl">📱 Número</span><span class="ival">${d.phone||"—"}</span></div><div class="irow"><span class="ilbl">💰 Valor</span><span class="ival" style="color:#FFD700">${ff(parseFloat(d.amount)||0)}</span></div><div class="irow" style="border:none"><span class="ilbl">💎 VIP</span><span class="ival">VIP ${d.vip_level||"—"}</span></div>${d.status==="pending"?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn-app-f" onclick="approveDep('${d.id}','${d.phone}',${d.amount},${d.vip_level},'${d.user_name||""}')">✅ Aprovar</button><button class="btn-rej-f" onclick="rejectTx('${d.id}','${d.phone}','deposit','${d.user_name||""}',${d.amount})">❌ Rejeitar</button></div>`:""}</div>`).join("");}
+function renderAdmWds(){const wds=admTxs.filter(t=>t.type==="withdrawal");document.getElementById("adm-withdrawals").innerHTML=wds.length===0?`<div class="empty">Sem levantamentos</div>`:wds.map(w=>`<div class="pcard ${w.status}"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><div style="font-weight:900;font-size:15px">${w.user_name||"—"}</div><span style="font-size:11px;font-weight:700;color:${w.status==="pending"?"#FFD700":w.status==="approved"?"#2ECC71":"#E74C3C"}">${w.status==="pending"?"⏳ Pendente":w.status==="approved"?"✅ Aprovado":"❌ Rejeitado"}</span></div><div class="irow"><span class="ilbl">📱 Número</span><span class="ival">${w.phone||"—"}</span></div><div class="irow" style="border:none"><span class="ilbl">💸 Valor</span><span class="ival" style="color:#00D4FF">${ff(parseFloat(w.amount)||0)}</span></div>${w.status==="pending"?`<div style="display:flex;gap:8px;margin-top:12px"><button class="btn-app-f" onclick="approveWd('${w.id}','${w.phone}',${w.amount},'${w.user_name||""}')">✅ Aprovar</button><button class="btn-rej-f" onclick="rejectTx('${w.id}','${w.phone}','withdrawal','${w.user_name||""}',${w.amount})">❌ Rejeitar</button></div>`:""}</div>`).join("");}
+async function approveDep(id,phone,amount,vipLevel,name){await DB.txUpdate(id,{status:"approved",approved_at:now2()});const u=admUsers.find(x=>x.phone==phone);if(u){const nb=(parseFloat(u.balance)||0)+parseFloat(amount);const nn=[...(u.notifications||[]),{id:Date.now(),msg:"✅ Depósito de "+ff(amount)+" aprovado! VIP "+vipLevel+" activado.",time:now2(),date:today(),read:false}];await DB.update(phone,{balance:nb,vip_level:parseInt(vipLevel),total_earned:(parseFloat(u.total_earned)||0)+parseFloat(amount),activated_at:today(),notifications:nn});}window.open("https://wa.me/"+SUPPORT+"?text="+encodeURIComponent("✅ DEPÓSITO APROVADO\n👤 "+name+"\n📱 "+phone+"\n💰 "+amount+" MT\n💎 VIP "+vipLevel+" activado"),"_blank");toast("Depósito aprovado! ✅");await loadAdmin();}
+async function approveWd(id,phone,amount,name){await DB.txUpdate(id,{status:"approved",approved_at:now2()});const u=admUsers.find(x=>x.phone==phone);if(u){const nn=[...(u.notifications||[]),{id:Date.now(),msg:"✅ Levantamento de "+ff(amount)+" aprovado! Receberás via e-Mola em breve.",time:now2(),date:today(),read:false}];await DB.update(phone,{notifications:nn});}window.open("https://wa.me/"+SUPPORT+"?text="+encodeURIComponent("✅ LEVANTAMENTO APROVADO\n👤 "+name+"\n📱 "+phone+"\n💰 "+amount+" MT\n🏦 e-Mola"),"_blank");toast("Levantamento aprovado! ✅");await loadAdmin();}
+async function rejectTx(id,phone,type,name,amount){await DB.txUpdate(id,{status:"rejected"});const u=admUsers.find(x=>x.phone==phone);if(u){const m=`❌ ${type==="deposit"?"Depósito":"Levantamento"} de ${ff(amount)} rejeitado.${type==="withdrawal"?" Saldo devolvido.":""}`;const nn=[...(u.notifications||[]),{id:Date.now(),msg:m,time:now2(),date:today(),read:false}];const p={notifications:nn};if(type==="withdrawal")p.balance=(parseFloat(u.balance)||0)+parseFloat(amount);await DB.update(phone,p);}toast("Rejeitado","e");await loadAdmin();}
+function renderAdmCredit(){document.getElementById("adm-credit").innerHTML=`<div class="card" style="border-color:#2ECC7144"><div class="ctit" style="color:#2ECC71">➕ Creditar Saldo Manualmente</div><div class="fld"><label>📱 Número</label><input type="tel" id="cr-ph" placeholder="Ex: 840000001" oninput="chkCr()"/><div id="cr-info" style="font-size:12px;margin-top:4px"></div></div><div class="fld"><label>💰 Valor (MT)</label><input type="number" id="cr-amt" placeholder="Ex: 1500"/></div><div class="fld"><label>📝 Nota</label><input type="text" id="cr-note" placeholder="Ex: Depósito VIP 2"/></div><button style="width:100%;padding:14px;background:linear-gradient(135deg,#1A6B3A,#2ECC71);border:none;border-radius:14px;color:#fff;font-size:16px;font-weight:900;margin-top:8px" onclick="doCredit()">✅ Confirmar Crédito</button></div>`;}
+async function chkCr(){const ph=document.getElementById("cr-ph")?.value,el=document.getElementById("cr-info");if(!ph||ph.length<9){if(el)el.textContent="";return;}const u=admUsers.find(x=>x.phone==ph);if(el){el.textContent=u?"✅ "+u.name:"❌ Não encontrado";el.style.color=u?"#2ECC71":"#E74C3C";}}
+async function doCredit(){const ph=document.getElementById("cr-ph")?.value,a=parseInt(document.getElementById("cr-amt")?.value||0),note=document.getElementById("cr-note")?.value||"Crédito manual";if(!ph){toast("Insere o número","e");return;}if(!a||a<=0){toast("Valor inválido","e");return;}const u=admUsers.find(x=>x.phone==ph);if(!u){toast("Utilizador não encontrado","e");return;}const nb=(parseFloat(u.balance)||0)+a;const nn=[...(u.notifications||[]),{id:Date.now(),msg:"💰 "+ff(a)+" foram creditados na tua conta. "+note,time:now2(),date:today(),read:false}];await DB.update(ph,{balance:nb,total_earned:(parseFloat(u.total_earned)||0)+a,notifications:nn});await DB.txCreate({user_id:ph,user_name:u.name,phone:ph,amount:a,type:"manual_credit",status:"approved",note});toast(ff(a)+" creditados a "+u.name+"! ✅");await loadAdmin();admTab("dashboard");}
+function renderAdmUsers(){document.getElementById("adm-users").innerHTML=admUsers.length===0?`<div class="empty">Sem utilizadores</div>`:admUsers.map(u=>`<div class="ucard ${u.blocked?"blocked":""}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-weight:900;font-size:15px;color:${u.blocked?"#FF6B6B":"#E8F4FF"}">${u.name}${u.blocked?" 🚫":""}</div>${u.blocked?`<div style="color:#FF6B6B;font-size:12px">Conta bloqueada</div>`:""}</div>${u.vip_level?`<div style="background:${VIPS[u.vip_level-1]?.c||"#fff"};border-radius:8px;padding:3px 8px;font-size:12px;font-weight:900;color:#000">VIP ${u.vip_level}</div>`:`<div style="color:#5070A0;font-size:13px">Sem VIP</div>`}</div><div class="irow"><span class="ilbl">📱 Número</span><span class="ival">${u.phone}</span></div><div class="irow"><span class="ilbl">💰 Saldo</span><span class="ival" style="color:#00D4FF">${ff(parseFloat(u.balance)||0)}</span></div><div class="irow"><span class="ilbl">👥 Indicações</span><span class="ival">${u.referrals||0}/5</span></div><div class="irow"><span class="ilbl">📅 Activado</span><span class="ival">${u.activated_at||"—"}</span></div><div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:15px"><span class="ilbl">🔐 PIN</span><div style="display:flex;align-items:center;gap:10px"><span id="pin-${u.phone}" style="color:#FFD700;font-family:monospace;letter-spacing:3px;font-size:15px">••••</span><button style="background:#0D2040;border:1px solid #1E3060;border-radius:8px;color:#00D4FF;font-size:12px;padding:4px 10px" onclick="tgPin('${u.phone}','${u.pin}')">👁️ Ver</button></div></div><div style="display:flex;gap:10px;margin-top:12px">${u.blocked?`<button class="btn-app-f" onclick="tgBlock('${u.phone}',false,'${u.name}')">✅ Desbloquear</button>`:`<button class="btn-rej-f" onclick="tgBlock('${u.phone}',true,'${u.name}')">🚫 Bloquear</button>`}</div></div>`).join("");}
+function tgPin(ph,pin){const el=document.getElementById("pin-"+ph);if(el)el.textContent=el.textContent==="••••"?pin:"••••";}
+async function tgBlock(ph,block,name){const u=admUsers.find(x=>x.phone==ph);if(!u)return;const msg=block?"🚫 A tua conta foi bloqueada pelo administrador.":"✅ A tua conta foi desbloqueada!";const nn=[...(u.notifications||[]),{id:Date.now(),msg,time:now2(),date:today(),read:false}];await DB.update(ph,{blocked:block,notifications:nn});toast((block?"Conta de "+name+" bloqueada!":"Conta de "+name+" desbloqueada! ✅"),(block?"e":"s"));await loadAdmin();admTab("users");}
+</script>
 </body>
 </html>
